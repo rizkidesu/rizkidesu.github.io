@@ -1,188 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <title> RizkiDesu </title>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RizkiDesu | Odoo Programmer & Fullstack Developer</title>
+  <meta name="description" content="Portofolio Rizki Putra Utama Endriansyah - Odoo Programmer & Fullstack Developer spesialis ERP, Web Development, dan IoT.">
   <link rel="icon" href="./img/logo.png" type="image/png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/font-awesome.css">
+
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- page loader  -->
 
-  <div class="page-loader">
-    <div></div>
-    <div></div>
-    <div></div>
+  <!-- Ambient Glow & Particle Background -->
+  <div class="bg-glow-container">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+  <div class="bg-grid-pattern"></div>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner">
+      <div></div><div></div><div></div>
+    </div>
+    <div class="loader-text">Loading RizkiDesu...</div>
   </div>
 
-  <!-- bg cycle -->
-  <div class="bg-circles">
-    <div class="circle-1"></div>
-    <div class="circle-2"></div>
-    <div class="circle-3"></div>
-    <div class="circle-4"></div>
-  </div>
-  <!-- overlay -->
-  <div class="overlay">
-  </div>
+  <!-- Floating Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-container">
+        <a href="#home" class="logo">
+          <div class="logo-icon">
+            <img src="./img/logo.png" alt="Rizki Logo" onerror="this.innerHTML='R'">
+          </div>
+          <span>Rizki<span style="color: var(--accent-cyan);">Desu</span></span>
+        </a>
 
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
 
-  <!-- start main -->
-  <div class="main hidden"> 
-    <!-- header -->
-    <header class="header">
-      <div class="container">
-        <div class="row flex-end">
-          <button type="button" class="nav-toggler">
-            <span></span>
+        <div class="header-cta">
+          <a href="#contact" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-paper-plane"></i> Let's Talk
+          </a>
+          <button class="nav-toggler" id="navToggler" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
           </button>
-          <nav class="nav">
-            <div class="nav-inner">
-              <ul>
-                <li><a href="#home" class="nav-item link-item">Home</a></li>
-                <li><a href="#about" class="nav-item link-item">About</a></li>
-                <li><a href="#portfolio" class="nav-item link-item">Portofolio</a></li>
-                <li><a href="#contact" class="nav-item link-item">Contact</a></li>
-              </ul>
-            </div>
-          </nav>
         </div>
       </div>
+    </div>
+  </header>
 
-    </header>
-
-
-    <!-- start home section -->
-    <section class="home-section align-items-center" id="home">
-      <div class="container" id="homepageContainer"></div>
-    </section>
-    <!-- end section -->
-
-
-    <!-- about  -->
-    <section class="about-section sec-padding" id="about">
-      <div class="container" id="aboutpageContainer">
-        <div class="row">
-          <div class="section-title">
-            <h2>About Me</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="about-img">
-            <div class="img-box" id="IMG-about">
-            </div>
-          </div>
-          <div class="about-text">
-            <p id="P-about">
-              
-            </p>
-            <h3>skills</h3>
-            <div class="skills" id="skills-items">
-            </div>
-
-            <div class="about-taps">
-              <button type="button" class="tab-item active" data-target="#education">education</button>
-              <button type="button" class="tab-item" data-target="#experience">experience</button>
-            </div>
-
-            <!-- education -->
-            <div class="tab-content  active" id="education">
-              <div class="timeline" id="education-item">
-              </div>
-            </div>
-
-            <!-- experience -->
-            <div class="tab-content" id="experience">
-              <div class="timeline" id="experience-item">
-              </div>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section section" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-badge">
+              <span class="pulse-dot"></span>
+              <span>Available for Work & Projects</span>
             </div>
             
-              <a href="./cv.pdf" target="_blank" class="btn">download cv</a>
-              <a href="#contact" class="btn link-item">contact me</a>
-        </div>
-      </div>
-    </section>
-    <!-- end about -->
+            <h1 class="hero-title">
+              Halo, Saya <br>
+              <span class="gradient-text" id="hero-nama">Rizki Putra Utama</span>
+            </h1>
 
-    <!-- phortofolio -->
-    <section class="portfolio-section sec-padding" id="portfolio">
-      <div class="container">
-        <div class="row">
-          <div class="section-title">
-            <h2>portfolio</h2>
-        </div>
-        <!-- DATA PORTOFOLIO -->
-        <div class="row" id="dataContainer"></div>
-      </div>
-    </section>
-    <!-- end portfolio -->
+            <div class="hero-subtitle">
+              <i class="fa-solid fa-code" style="color: var(--accent-indigo);"></i>
+              <span id="hero-whatMe">Odoo Programmer & Fullstack Developer</span>
+            </div>
 
+            <p class="hero-description" id="hero-desc">
+              Mengembangkan solusi perangkat lunak enterprise ERP Odoo, aplikasi web modern, serta integrasi Internet of Things (IoT) yang efisien dan scalable.
+            </p>
 
-    <!-- contact -->
-    <section class="contact-section sec-padding" id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="section-title">
-            <h2>contact me</h2>
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn btn-primary">
+                <i class="fa-solid fa-briefcase"></i> Lihat Portfolio
+              </a>
+              <button type="button" class="btn btn-glass" id="downloadCvBtn">
+                <i class="fa-solid fa-download"></i> Download CV
+              </button>
+            </div>
+
+            <div class="social-links" id="sociallinks">
+              <!-- Rendered via JS -->
+            </div>
           </div>
-          <div class="row">
-            <div class="contact-form">
-              <form action="">
-                <div class="row">
-                  <div class="input-group">
-                    <input type="text" placeholder="Name" class="input-control" required>
-                  </div>
-                  <div class="input-group">
-                    <input type="text" placeholder="Email" class="input-control" required>
-                  </div>
-                  <div class="input-group">
-                    <input type="text" placeholder="Subject" class="input-control" required>
-                  </div>
-                  <div class="input-group">
-                    <textarea placeholder="Messages" class="input-control" required></textarea>
-                  </div>
-                  <div class="submit-btn">
-                    <button type="submit" class="btn">send messages</button>
-                  </div>
+
+          <div class="hero-img-wrapper">
+            <div class="hero-avatar-box">
+              <img src="./img/pp4.jpg" alt="Rizki Profile" class="hero-avatar-img" id="hero-img">
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="hero-floating-card card-top">
+              <div class="floating-icon">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <div class="floating-text">
+                <h4>Odoo ERP</h4>
+                <p>Specialist Developer</p>
+              </div>
+            </div>
+
+            <div class="hero-floating-card card-bottom">
+              <div class="floating-icon">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div class="floating-text">
+                <h4>IoT & Computer Vision</h4>
+                <p>Hardware & Software</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <i class="fa-solid fa-user-astronaut"></i> Discover Me
+          </div>
+          <h2 class="section-title">Tentang <span class="gradient-text">Saya</span></h2>
+          <p class="section-subtitle">Latar belakang, kompetensi teknis, serta keahlian yang saya kuasai.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card-img">
+            <img src="./img/about-img.png" alt="Rizki About Image" id="IMG-about-img">
+          </div>
+
+          <div class="about-content">
+            <p class="about-text-lead" id="P-about">
+              <!-- Rendered via JS -->
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-number" id="stat-experience">6</div>
+                <div class="stat-label">Total Pengalaman</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-number" id="stat-repos">10+</div>
+                <div class="stat-label">Repositori GitHub</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-number" id="stat-gpa">3.56</div>
+                <div class="stat-label">IPK S1 Informatika</div>
+              </div>
+            </div>
+
+            <div class="skills-container">
+              <h3 class="skills-title"><i class="fa-solid fa-layer-group" style="color: var(--accent-cyan);"></i> Tech Stack & Skills</h3>
+              <div class="skills-flex" id="skills-items">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <i class="fa-solid fa-timeline"></i> Track Record
+          </div>
+          <h2 class="section-title">Pengalaman & <span class="gradient-text">Pendidikan</span></h2>
+          <p class="section-subtitle">Perjalanan karir profesional dan histori akademik saya.</p>
+        </div>
+
+        <div class="tab-navigation">
+          <button type="button" class="tab-btn active" data-tab="tab-exp">
+            <i class="fa-solid fa-briefcase"></i> Pengalaman Kerja & Organisasi
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-edu">
+            <i class="fa-solid fa-graduation-cap"></i> Pendidikan
+          </button>
+        </div>
+
+        <!-- Experience Tab Content -->
+        <div class="tab-content active" id="tab-exp">
+          <div class="timeline" id="experience-item">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Education Tab Content -->
+        <div class="tab-content" id="tab-edu">
+          <div class="timeline" id="education-item">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <i class="fa-solid fa-rocket"></i> Featured Work
+          </div>
+          <h2 class="section-title">Portofolio <span class="gradient-text">Project</span></h2>
+          <p class="section-subtitle">Kumpulan project perangkat lunak, sistem IoT, dan desain 3D/2D yang telah saya selesaikan.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">Semua Project</button>
+          <button class="filter-btn" data-filter="web">Web & Python</button>
+          <button class="filter-btn" data-filter="iot">IoT & Embedded</button>
+          <button class="filter-btn" data-filter="design">3D & Design</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="portfolio-grid" id="dataContainer">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <i class="fa-solid fa-envelope"></i> Get In Touch
+          </div>
+          <h2 class="section-title">Hubungi <span class="gradient-text">Saya</span></h2>
+          <p class="section-subtitle">Apakah Anda memiliki ide project atau kesempatan kolaborasi? Mari berdiskusi!</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <div id="contact-data">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-card-info">
+                <label>Lokasi</label>
+                <p>Malang, Jawa Timur, Indonesia</p>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-share-nodes"></i>
+              </div>
+              <div class="contact-card-info">
+                <label>Social Media</label>
+                <div class="social-links" id="contact-sociallinks" style="margin-top: 6px;">
+                  <!-- Rendered via JS -->
                 </div>
-              </form>
-            </div>
-            <div class="contact-info">
-              <div id="contact-data">
-              </div>
-              <div class="contact-info-item">
-                <h3>Follow Me</h3>
-                <!-- social media -->
-                <div class="social-links" id="sociallinks"></div>
               </div>
             </div>
           </div>
+
+          <div class="contact-form-box">
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="form-label" for="contactName">Nama Lengkap</label>
+                <input type="text" id="contactName" class="form-control" placeholder="Masukkan nama Anda" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">Alamat Email</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="nama@email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactSubject">Subjek Pesan</label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="Topik diskusi / tawaran project" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">Pesan Anda</label>
+                <textarea id="contactMessage" class="form-control" placeholder="Tuliskan detail pesan Anda di sini..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+              </button>
+            </form>
+          </div>
         </div>
       </div>
-
     </section>
-  </div>
-  <!-- end main -->
+  </main>
 
-
-    <!-- portfolio detail popup -->
-      <div class="portfolio-popup">
-        <div class="pp-inner">
-          <div class="pp-content">
-            <div class="pp-header">
-              <button type="button" class="btn pp-close"><i class="fas fa-times"></i></button>
-              <div class="pp-thumbnail">
-                <img src="" alt="pp-thumbnail">
-              </div>
-              <h3></h3>
-            </div>
-            <div class="pp-body">
-            </div>
+  <!-- Project Detail Modal Popup -->
+  <div class="modal-overlay" id="portfolioModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <div class="modal-img-wrapper">
+          <img id="modalImg" src="" alt="Project Preview">
+        </div>
+        <h3 class="modal-project-title" id="modalTitle">Project Title</h3>
+        
+        <div class="modal-meta-list">
+          <div class="meta-item">
+            <label>Tanggal Dibuat</label>
+            <span id="modalDate">-</span>
+          </div>
+          <div class="meta-item">
+            <label>Role</label>
+            <span id="modalRole">-</span>
+          </div>
+          <div class="meta-item">
+            <label>Teknologi</label>
+            <span id="modalTech">-</span>
           </div>
         </div>
+
+        <p class="modal-desc" id="modalDesc">Project description text goes here.</p>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <a id="modalLink" href="#" target="_blank" class="btn btn-primary">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Repository / Link
+          </a>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#home" class="back-to-top" aria-label="Back to Top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+        <p>&copy; 2026 Rizki Putra Utama Endriansyah (RizkiDesu). All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
   <script src="./js/script.js"></script>
 </body>
 </html>

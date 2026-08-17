@@ -1,333 +1,474 @@
-window.addEventListener("load",()=>{
-    document.querySelector(".main").classList.remove("hidden")
-    document.querySelector(".home-section").classList.add("active")
-    // page loader
-    document.querySelector(".page-loader").classList.add("fade-out")
+/**
+ * RizkiDesu Portfolio Application Script
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initTabs();
+  initContactForm();
+  initDownloadCv();
+  fetchData();
+});
+
+let globalProjectsData = [];
+
+// Fetch data from data.json
+async function fetchData() {
+  try {
+    const response = await fetch('data.json');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+
+    displayProfile(data);
+    displaySkills(data);
+    displaySocialMedia(data);
+    displayEducations(data);
+    displayExperiences(data);
+
+    // Save project data globally for filtering
+    data.forEach(item => {
+      if (item.project) {
+        globalProjectsData = item.project;
+      }
+    });
+
+    displayProjects(globalProjectsData, 'all');
+    initPortfolioFilters();
+
+    // Hide loader
     setTimeout(() => {
-        document.querySelector(".page-loader").style.display="none"
-    }, 1000)
-})
+      const loader = document.getElementById('pageLoader');
+      if (loader) {
+        loader.classList.add('fade-out');
+      }
+    }, 400);
 
-
-//togle navbar
-const navToggler = document.querySelector(".nav-toggler")
-navToggler.addEventListener("click", ()=>{
-    hideSection()
-    toggleNavbar()
-    document.body.classList.toggle("hide-scrolling")
-})
-function hideSection(){
-    document.querySelector("section.active").classList.toggle("fade-out")
-}
-function toggleNavbar(){
-    document.querySelector(".header").classList.toggle("active")
-}
-
-
-//active section
-document.addEventListener("click", (e)=>{
-    if(e.target.classList.contains("link-item") && e.target.hash!==""){
-        //active overlay
-        document.querySelector(".overlay").classList.add("active")
-        document.body.classList.add("hide")
-        const hash = e.target.hash
-        // console.log(hash)
-        if (e.target.classList.contains("nav-item")){
-            toggleNavbar()
-        }
-        else{
-            hideSection()
-            document.body.classList.add("hide-scrolling")
-        }
-        setTimeout(() => {
-            document.querySelector("section.active").classList.remove("active","fade-out")
-            document.querySelector(e.target.hash).classList.add("active")
-            window.scrollTo(0,0)
-            document.body.classList.remove("hide-scrolling")
-            document.body.classList.remove("hide")
-            document.querySelector(".overlay").classList.remove("active")
-        }, 500)
+  } catch (error) {
+    console.error('Error loading portfolio data:', error);
+    const loaderText = document.querySelector('.loader-text');
+    if (loaderText) {
+      loaderText.textContent = 'Failed to load data. Please refresh.';
     }
-})
-
-
-//about tab
-const tabContainer = document.querySelector('.about-taps'),
-aboutSection = document.querySelector('.about-section')
-tabContainer.addEventListener('click', (e) => {
-    if(e.target.classList.contains('tab-item') && !e.target.classList.contains('active')){
-        tabContainer.querySelector('.active').classList.remove('active')
-        e.target.classList.add('active')
-        const target = e.target.getAttribute('data-target')
-        aboutSection.querySelector('.tab-content.active').classList.remove('active')
-        aboutSection.querySelector(target).classList.add('active')
-    }
-})
-
-// detail  pop up
-document.addEventListener("click", (e) =>{
-    if(e.target.classList.contains("view-project-btn")){
-        togglePortfolioPopup()
-        document.querySelector(".portfolio-popup").scrollTo(0,0)
-        portofolioDetails(e.target.parentElement)
-    }
-})
-function togglePortfolioPopup(){
-    document.querySelector(".portfolio-popup").classList.toggle("open")
-    document.body.classList.toggle("hide-scrolling")
-    document.querySelector(".main").classList.toggle("fade-out")
-}
-document.querySelector(".pp-close").addEventListener("click", togglePortfolioPopup)
-
-document.addEventListener("click", (e)=>{
-    if(e.target.classList.contains("pp-inner")){
-        togglePortfolioPopup()
-    }
-})
-
-function portofolioDetails(portofolioItem){
-    // console.log(portofolioItem)
-    document.querySelector(".pp-thumbnail img").src = 
-    portofolioItem.querySelector(".portfolio-item-thumbnail img").src
-
-    document.querySelector(".pp-header h3").innerHTML = 
-    portofolioItem.querySelector(".portfolio-item-title").innerHTML
-
-    document.querySelector(".pp-body").innerHTML = 
-    portofolioItem.querySelector(".portfolio-item-detail").innerHTML
-}
-
-
-document.addEventListener('DOMContentLoaded', function() {
-    fetchData()
-  })
-  
-  function fetchData() {
-    const xhr = new XMLHttpRequest()
-    xhr.open('GET', 'data.json', true) // Ganti 'data.json' dengan URL sumber data Anda
-    xhr.onload = function() {
-        if(this.status === 200) {
-            const data = JSON.parse(this.responseText)
-            profile(data)
-            displayEperiences(data)
-            displayEducations(data)
-            displaySkills(data)
-            displaySocialMedia(data)
-            displayProject(data)
-        } else {
-            console.error('Failed to fetch data')
-        }
-    }
-    xhr.send()
   }
- // display prifile
- function profile(data) {
-  home(data)
-  about(data)
-  contact(data)
-  
+}
 
-  function contact(data){
-    const profileContainer = document.getElementById('contact-data')
-    let html = ''
-    data.forEach(item => {
-      if (item.Abouts) {
-        item.Abouts.forEach(about => {
-          html += `
-          <div class="contact-info-item">
-            <h3>Email</h3>
-            <p>${about.email}</p>
+// Display Hero & About Profile Information
+function displayProfile(data) {
+  data.forEach(item => {
+    if (item.Abouts && item.Abouts.length > 0) {
+      const about = item.Abouts[0];
+
+      // Hero Elements
+      const heroNama = document.getElementById('hero-nama');
+      const heroWhatMe = document.getElementById('hero-whatMe');
+      const heroImg = document.getElementById('hero-img');
+
+      if (heroNama) heroNama.textContent = about.nama;
+      if (heroWhatMe) heroWhatMe.textContent = about.whatMe;
+      if (heroImg && about.homeImg) heroImg.src = about.homeImg;
+
+      // About Elements
+      const pAbout = document.getElementById('P-about');
+      const imgAbout = document.getElementById('IMG-about-img');
+
+      if (pAbout) pAbout.textContent = about.Aboutme;
+      if (imgAbout && about.aboutImg) imgAbout.src = about.aboutImg;
+
+      // Contact Info Card Elements
+      const contactData = document.getElementById('contact-data');
+      if (contactData) {
+        contactData.innerHTML = `
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="contact-card-info">
+              <label>Email</label>
+              <p><a href="mailto:${about.email}">${about.email}</a></p>
+            </div>
           </div>
-          <div class="contact-info-item">
-            <h3>Phone</h3>
-            <p>${about.phone} </p>
-          </div>`
-          })
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="contact-card-info">
+              <label>Telepon / WhatsApp</label>
+              <p><a href="tel:${about.phone.replace(/\s+/g, '')}">${about.phone}</a></p>
+            </div>
+          </div>
+        `;
+      }
+    }
+  });
+}
+
+// Display Skills Badges
+function displaySkills(data) {
+  const skillsContainer = document.getElementById('skills-items');
+  if (!skillsContainer) return;
+
+  const skillIcons = {
+    'python': 'fa-brands fa-python',
+    'javascripts': 'fa-brands fa-js',
+    'bootstrap': 'fa-brands fa-bootstrap',
+    'iot': 'fa-solid fa-microchip',
+    'odoo': 'fa-solid fa-gears',
+    'perencanaan dan pengorganisasian': 'fa-solid fa-diagram-project',
+    'desaingrafis': 'fa-solid fa-palette'
+  };
+
+  let html = '';
+  data.forEach(item => {
+    if (item.skills) {
+      item.skills.forEach(skill => {
+        const key = skill.toLowerCase().trim();
+        const iconClass = skillIcons[key] || 'fa-solid fa-check-circle';
+        html += `
+          <div class="skill-badge">
+            <i class="${iconClass}" style="color: var(--accent-cyan);"></i>
+            <span>${skill}</span>
+          </div>
+        `;
+      });
+    }
+  });
+  skillsContainer.innerHTML = html;
+}
+
+// Display Social Media Links
+function displaySocialMedia(data) {
+  const socialContainerHero = document.getElementById('sociallinks');
+  const socialContainerContact = document.getElementById('contact-sociallinks');
+  let html = '';
+
+  data.forEach(item => {
+    if (item.social) {
+      item.social.forEach(social => {
+        html += `
+          <a href="${social.link}" target="_blank" rel="noopener noreferrer" class="social-icon" title="${social.platform}">
+            <i class="${social.icon}"></i>
+          </a>
+        `;
+      });
+    }
+  });
+
+  if (socialContainerHero) socialContainerHero.innerHTML = html;
+  if (socialContainerContact) socialContainerContact.innerHTML = html;
+}
+
+// Display Educations Timeline
+function displayEducations(data) {
+  const container = document.getElementById('education-item');
+  if (!container) return;
+
+  let html = '';
+  data.forEach(item => {
+    if (item.educations) {
+      item.educations.forEach(edu => {
+        let listHtml = '';
+        if (edu.list && edu.list.length > 0) {
+          listHtml = '<ul class="timeline-bullets">';
+          edu.list.forEach(bullet => {
+            listHtml += `<li>${bullet}</li>`;
+          });
+          listHtml += '</ul>';
         }
-    })
-    profileContainer.innerHTML = html
 
-  }
+        html += `
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">${edu.tahun}</span>
+              <h3 class="timeline-title">${edu.jurusan}</h3>
+              <div class="timeline-company">${edu.instansi} • <span style="color: var(--accent-emerald); font-weight: 700;">${edu.nilaiAkhir}</span></div>
+              <p class="timeline-desc">${edu.deskripsi}</p>
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      });
+    }
+  });
+  container.innerHTML = html;
+}
 
-  function about(data){
-    Pabout(data)
-    IMGabout(data)
-    function Pabout(data){
-      const profileContainer = document.getElementById('P-about')
-      let html = ''
-      data.forEach(item => {
-        if (item.Abouts) {
-          item.Abouts.forEach(about => {
-            html += `${about.Aboutme}`
-            })
-          }
-      })
-      profileContainer.innerHTML = html
+// Display Experiences Timeline
+function displayExperiences(data) {
+  const container = document.getElementById('experience-item');
+  if (!container) return;
+
+  let html = '';
+  data.forEach(item => {
+    if (item.eperiences) {
+      item.eperiences.forEach(exp => {
+        let listHtml = '';
+        if (exp.list && exp.list.length > 0) {
+          listHtml = '<ul class="timeline-bullets">';
+          exp.list.forEach(bullet => {
+            listHtml += `<li>${bullet}</li>`;
+          });
+          listHtml += '</ul>';
+        }
+
+        html += `
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">${exp.tahun}</span>
+              <h3 class="timeline-title">${exp.posisi}</h3>
+              <div class="timeline-company">${exp.instansi}</div>
+              <p class="timeline-desc">${exp.deskripsi}</p>
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      });
+    }
+  });
+  container.innerHTML = html;
+}
+
+// Display Projects with Category Filtering
+function displayProjects(projects, filterCategory = 'all') {
+  const container = document.getElementById('dataContainer');
+  if (!container) return;
+
+  let html = '';
+
+  projects.forEach((proj, index) => {
+    // Categorize
+    const techLower = proj.teknologi.toLowerCase();
+    const titleLower = proj.namaproject.toLowerCase();
+
+    let category = 'web';
+    if (techLower.includes('esp') || techLower.includes('iot') || titleLower.includes('kwh') || titleLower.includes('iot')) {
+      category = 'iot';
+    } else if (techLower.includes('blender') || techLower.includes('photoshop') || techLower.includes('figma') || titleLower.includes('3d') || titleLower.includes('2d') || titleLower.includes('alien')) {
+      category = 'design';
     }
 
-    function IMGabout(data){
-      const profileContainer = document.getElementById('IMG-about')
-      let html = ''
-      data.forEach(item => {
-        if (item.Abouts) {
-          item.Abouts.forEach(about => {
-            html += `<img src="${about.aboutImg}" alt="${about.nama} imag">`
-            })
-          }
-      })
-      profileContainer.innerHTML = html
+    if (filterCategory !== 'all' && filterCategory !== category) {
+      return;
     }
+
+    // Split tech tags
+    const techArray = proj.teknologi.split(',').slice(0, 3);
+    const techTagsHtml = techArray.map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
+
+    html += `
+      <div class="portfolio-card" data-category="${category}">
+        <div class="portfolio-thumb">
+          <img src="${proj.imglokasi}" alt="${proj.namaproject}">
+          <span class="portfolio-badge">${category.toUpperCase()}</span>
+        </div>
+        <div class="portfolio-body">
+          <h3 class="portfolio-title">${proj.namaproject}</h3>
+          <p class="portfolio-desc-short">${proj.deskripsi}</p>
+          <div class="portfolio-footer">
+            <div class="portfolio-tech-tags">
+              ${techTagsHtml}
+            </div>
+            <button type="button" class="btn btn-glass btn-sm view-project-btn" data-index="${index}">
+              Detail <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  if (html === '') {
+    html = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Tidak ada project dalam kategori ini.</div>`;
   }
 
-  function home(data){
-    const profileContainer = document.getElementById('homepageContainer')
-    let html = ''
-    data.forEach(item => {
-      if (item.Abouts) {
-        item.Abouts.forEach(about => {
-          html += `
-            <div class="row align-items-center">
-              <div class="home-text" >
-                <p>Hello I'm </p>
-                <h1>${about.nama}</h1>
-                <h2>${about.whatMe}</h2>
-                <a href="#about" class="btn link-item">more about me</a>
-                <a href="#portfolio" class="btn link-item">portfolio</a>
-              </div>
-              <div class="home-img">
-                <div class="img-box">
-                  <img src="${about.homeImg}" alt="${about.nama} image">
-                </div>
-              </div>
-            </div>`
-          })
+  container.innerHTML = html;
+
+  // Bind click event for detail modals
+  document.querySelectorAll('.view-project-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = e.currentTarget.getAttribute('data-index');
+      if (idx !== null && globalProjectsData[idx]) {
+        openProjectModal(globalProjectsData[idx]);
+      }
+    });
+  });
+}
+
+// Category Filter Click Handler
+function initPortfolioFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+
+      const filterValue = e.target.getAttribute('data-filter');
+      displayProjects(globalProjectsData, filterValue);
+    });
+  });
+}
+
+// Modal Popup Handlers
+function openProjectModal(project) {
+  const modal = document.getElementById('portfolioModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDate = document.getElementById('modalDate');
+  const modalRole = document.getElementById('modalRole');
+  const modalTech = document.getElementById('modalTech');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalLink = document.getElementById('modalLink');
+
+  if (!modal) return;
+
+  if (modalImg) modalImg.src = project.imglokasi;
+  if (modalTitle) modalTitle.textContent = project.namaproject;
+  if (modalDate) modalDate.textContent = project.dibuatpada;
+  if (modalRole) modalRole.textContent = project.role;
+  if (modalTech) modalTech.textContent = project.teknologi;
+  if (modalDesc) modalDesc.textContent = project.deskripsi;
+  if (modalLink) modalLink.href = project.link;
+
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('hide-scrolling');
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById('portfolioModal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('hide-scrolling');
+  }
+}
+
+// Initialize Modal Close Buttons & Events
+document.addEventListener('DOMContentLoaded', () => {
+  const closeBtn = document.getElementById('modalCloseBtn');
+  const modalOverlay = document.getElementById('portfolioModal');
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeProjectModal);
+  }
+
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeProjectModal();
+    }
+  });
+});
+
+// Initialize Tab Switcher (Experience vs Education)
+function initTabs() {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      const targetTabId = btn.getAttribute('data-tab');
+      const targetContent = document.getElementById(targetTabId);
+      if (targetContent) {
+        targetContent.classList.add('active');
+      }
+    });
+  });
+}
+
+// Initialize Navigation & Mobile Drawer
+function initNav() {
+  const navToggler = document.getElementById('navToggler');
+  const navLinks = document.getElementById('navLinks');
+  const links = document.querySelectorAll('.nav-link');
+
+  if (navToggler && navLinks) {
+    navToggler.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = navToggler.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+      }
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = navToggler.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
         }
-    })
-    profileContainer.innerHTML = html
+      });
+    });
   }
+
+  // Active section scroll spy
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    links.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+}
+
+// Initialize Contact Form
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Pesan Terkirim!';
+          form.reset();
+
+          setTimeout(() => {
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesan';
+          }, 3000);
+        }, 1200);
+      }
+    });
   }
-  // display skisll
-  function displaySkills(data) {
-    const skillsContainer = document.getElementById('skills-items')
-    let html = ''
-    data.forEach(item => {
-        if (item.skills) {
-            item.skills.forEach(skill => {
-                html += `<div class="skill-item">${skill}</div>`
-            })
-        }
-    })
-    skillsContainer.innerHTML = html
+}
+
+// Download CV via Browser Print Rendering
+function initDownloadCv() {
+  const downloadCvBtn = document.getElementById('downloadCvBtn');
+  if (downloadCvBtn) {
+    downloadCvBtn.addEventListener('click', () => {
+      window.print();
+    });
   }
-  
-  // sosiial media
-  function displaySocialMedia(data) {
-    const socialMediaContainer = document.getElementById('sociallinks')
-    let html = ''
-    data.forEach(item => {
-        if (item.social) {
-            item.social.forEach(social => {
-                html += `<a href="${social.link}"><i class="${social.icon}"></i></a>`
-            })
-        }
-    })
-    socialMediaContainer.innerHTML = html
-  }
-  
-  // portofolio details
-  function displayProject(data) {
-    const dataContainer = document.getElementById('dataContainer')
-    let html = ''
-    data.forEach(item => {
-        if (item.project) {
-            item.project.forEach(project => {
-                html += `
-                <div class="portfolio-item">
-                    <div class="portfolio-item-thumbnail">
-                      <img src="${project.imglokasi}" alt="${project.namaproject}-thumb">
-                    </div>
-                    <h3 class="portfolio-item-title">${project.namaproject}</h3>
-                    <button type="button" class="btn view-project-btn">View Project</button>
-                    <div class="portfolio-item-detail">
-                      <div class="description">
-                        <p>
-                        ${project.deskripsi}
-                        </p>
-                      </div>
-                      <div class="general-info">
-                        <ul>
-                          <li>Create - <span>${project.dibuatpada}</span></li>
-                          <li>tecnologi used - <span>${project.teknologi}</span></li>
-                          <li>Role - <span>${project.role}</span></li>
-                          <li>View Link- <span><a href="${project.link}">${project.namaproject}</a></span></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>`
-            })
-        }
-    })
-    dataContainer.innerHTML = html
-  }
-  // education display
-  function displayEducations(data) {
-    const educationsContainer = document.getElementById('education-item')
-    let html = ''
-    data.forEach(item => {
-        if (item.educations) {
-            item.educations.forEach(education => {
-              html += `
-                <div class="timeline-item">
-                <span class="date">${education.tahun}</span>
-                <h4>${education.jurusan} - <span> ${education.instansi}</span> </h4>
-                <p>
-                  ${education.deskripsi}
-                  <br>
-                  ${education.nilaiAkhir} 
-              `
-              if (education.list && education.list.length > 0) {
-                html += '<ul>'
-                education.list.forEach(item => {
-                    html += `<li>${item}</li>`
-                })
-                html += '</ul>'
-            }
-              html += `
-                </p>
-              </div>
-            </div>`
-            })
-        }
-    })
-    educationsContainer.innerHTML = html
-  }
-  
-  function displayEperiences(data) {
-    const educationsContainer = document.getElementById('experience-item')
-    let html = ''
-    data.forEach(item => {
-        if (item.eperiences) {
-            item.eperiences.forEach(eperience => {
-              html += `
-                <div class="timeline-item">
-                <span class="date">${eperience.tahun}</span>
-                <h4>${eperience.posisi} -<span> ${eperience.instansi}</span></h4>
-                <p>
-                  ${eperience.deskripsi}
-              ` 
-              if (eperience.list && eperience.list.length > 0) {
-                html += '<ul>'
-                eperience.list.forEach(item => {
-                    html += `<li>${item}</li>`
-                })
-                html += '</ul>'
-            }
-              html += `
-                </p>
-              </div>
-            </div>`
-            })
-        }
-    })
-    educationsContainer.innerHTML = html
-  }
+}
