@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rizki Putra Utama | Odoo ERP &amp; SIMRS Developer</title>
   <meta name="description" content="Portofolio dan CV Rizki Putra Utama Endriansyah: Odoo ERP dan SIMRS Developer, Fullstack Web, serta IoT.">
+  <link rel="canonical" href="https://rizkidesu.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rizkidesu.github.io/">
+  <meta property="og:title" content="Rizki Putra Utama | Odoo ERP &amp; SIMRS Developer">
+  <meta property="og:description" content="Portofolio dan CV Rizki Putra Utama Endriansyah: Odoo ERP dan SIMRS Developer, Fullstack Web, serta IoT.">
+  <meta property="og:image" content="https://rizkidesu.github.io/img/pp4.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./img/logo.png" type="image/png">
 
   <script>
@@ -28,6 +35,7 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+  <canvas id="hero3dCanvas" class="scene-3d-canvas" aria-hidden="true"></canvas>
 
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -107,20 +115,7 @@
           <div class="social-row" id="sociallinks" aria-label="Tautan Media Sosial"></div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-3d-stage">
-            <div class="hero-3d-viewport">
-              <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
-            </div>
-            <div class="hero-3d-bar">
-              <span class="hero-3d-caption">Geometri Interaktif 3D</span>
-              <button type="button" class="btn btn-secondary btn-sm hero-3d-toggle" id="toggle3dBtn" aria-pressed="false">
-                <i class="fa-solid fa-pause" aria-hidden="true"></i>
-                <span>Jeda 3D</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -297,6 +292,11 @@
       </a>
     </div>
   </footer>
+
+  <button type="button" class="btn btn-secondary btn-sm scene-3d-toggle" id="toggle3dBtn" aria-pressed="false">
+    <i class="fa-solid fa-pause" aria-hidden="true"></i>
+    <span>Jeda 3D</span>
+  </button>
 
   <script src="./js/script.js"></script>
   <script type="module" src="./js/hero3d.js"></script>
