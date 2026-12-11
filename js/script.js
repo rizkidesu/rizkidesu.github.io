@@ -99,13 +99,17 @@ function displayProfile(data) {
 
       if (heroNama) heroNama.textContent = about.nama;
       if (heroWhatMe) heroWhatMe.textContent = about.whatMe;
-      if (heroImg && about.homeImg) heroImg.src = about.homeImg;
+      if (heroImg && about.homeImg && heroImg.getAttribute('src') !== about.homeImg) {
+        heroImg.src = about.homeImg;
+      }
 
       const pAbout = document.getElementById('P-about');
       const imgAbout = document.getElementById('IMG-about-img');
 
       if (pAbout) pAbout.textContent = about.Aboutme;
-      if (imgAbout && about.aboutImg) imgAbout.src = about.aboutImg;
+      if (imgAbout && about.aboutImg && imgAbout.getAttribute('src') !== about.aboutImg) {
+        imgAbout.src = about.aboutImg;
+      }
 
       const contactData = document.getElementById('contact-data');
       if (contactData) {

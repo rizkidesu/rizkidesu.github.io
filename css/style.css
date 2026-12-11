@@ -379,6 +379,7 @@ h1, h2, h3, h4 {
   width: 100%;
   aspect-ratio: 9 / 10;
   object-fit: cover;
+  object-position: top center;
   border-radius: 6px;
 }
 
@@ -431,6 +432,8 @@ h1, h2, h3, h4 {
 }
 
 .about-media {
+  width: 100%;
+  max-width: 320px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
@@ -439,8 +442,11 @@ h1, h2, h3, h4 {
 
 .about-media img {
   width: 100%;
-  border-radius: 6px;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: top center;
+  border-radius: 6px;
+  background-color: #FFFFFF;
 }
 
 .about-lead {
@@ -618,13 +624,18 @@ h1, h2, h3, h4 {
 .featured-thumb {
   aspect-ratio: 16 / 10;
   background-color: var(--bg-elevated);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .featured-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
 .featured-body {
@@ -886,13 +897,17 @@ textarea.form-control {
 .modal-media {
   aspect-ratio: 16 / 9;
   background-color: var(--bg-elevated);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .modal-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .modal-content {
@@ -987,12 +1002,15 @@ textarea.form-control {
   }
 
   .hero-visual {
-    order: -1;
     justify-content: flex-start;
   }
 
   .profile-frame {
-    max-width: 280px;
+    max-width: 260px;
+  }
+
+  .about-media {
+    max-width: 240px;
   }
 
   .ledger-row {
@@ -1027,6 +1045,7 @@ textarea.form-control {
 
   .nav-menu.active {
     display: flex;
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -1045,6 +1064,15 @@ textarea.form-control {
     padding-bottom: 48px;
   }
 
+  .brand {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
   .nav-cv-btn span {
     display: none;
   }
@@ -1061,13 +1089,26 @@ textarea.form-control {
   }
 
   .archive-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: 84px 1fr;
+    align-items: start;
+    gap: 12px;
   }
 
   .archive-thumb {
-    width: 100%;
-    height: 160px;
+    width: 84px;
+    height: 60px;
+    object-fit: cover;
+  }
+
+  .archive-row .view-project-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .social-row-sm {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    gap: 10px;
   }
 
   .form-row,
