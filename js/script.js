@@ -317,7 +317,7 @@ function displayProjects(projects, filterCategory = 'all') {
       html += `
         <article class="featured-card">
           <div class="featured-thumb">
-            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" loading="lazy">
+            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" decoding="async">
           </div>
           <div class="featured-body">
             <span class="project-kicker">${badgeLabels[category]} &bull; ${proj.dibuatpada}</span>
@@ -341,7 +341,7 @@ function displayProjects(projects, filterCategory = 'all') {
       const tags = proj.teknologi.split(',').slice(0, 3).map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
       html += `
         <article class="archive-row">
-          <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="96" height="64" loading="lazy" class="archive-thumb">
+          <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="96" height="64" decoding="async" class="archive-thumb">
           <div>
             <h4 class="archive-title">${proj.namaproject}</h4>
             <p class="archive-meta">${proj.role} &bull; ${badgeLabels[category]} &bull; ${proj.dibuatpada}</p>
@@ -361,7 +361,7 @@ function displayProjects(projects, filterCategory = 'all') {
       html += `
         <article class="featured-card">
           <div class="featured-thumb">
-            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" loading="lazy">
+            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" decoding="async">
           </div>
           <div class="featured-body">
             <span class="project-kicker">${badgeLabels[category]} &bull; ${proj.dibuatpada}</span>
@@ -528,10 +528,10 @@ function initStations() {
   const syncUiToggleBtn = (hidden) => {
     if (!toggleUiBtn) return;
     toggleUiBtn.setAttribute('aria-pressed', String(hidden));
+    toggleUiBtn.setAttribute('title', hidden ? 'Tampilkan CV' : 'Lihat 3D Penuh');
+    toggleUiBtn.setAttribute('aria-label', hidden ? 'Tampilkan kembali konten CV' : 'Sembunyikan konten untuk melihat 3D penuh');
     const icon = toggleUiBtn.querySelector('i');
-    const label = toggleUiBtn.querySelector('span');
     if (icon) icon.className = hidden ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
-    if (label) label.textContent = hidden ? 'Tampilkan CV' : 'Lihat 3D';
   };
 
   const activateStation = (sectionId, options = {}) => {

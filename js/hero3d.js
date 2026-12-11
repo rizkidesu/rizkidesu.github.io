@@ -129,10 +129,10 @@ async function initHero3D() {
   // Station 1 (z = 0): Portal Gateway & Hero Sculpture
   const st1 = new THREE.Group();
   st1.position.set(0, 0, 0);
-  const portalOuter = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.045, 12, 72), matCrimson);
-  const portalInner = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.03, 12, 72), matTeal);
+  const portalOuter = new THREE.Mesh(new THREE.TorusGeometry(3.3, 0.045, 12, 72), matCrimson);
+  const portalInner = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.03, 12, 72), matTeal);
   const heroCore = new THREE.Mesh(new THREE.TorusKnotGeometry(0.75, 0.22, isMobile ? 56 : 84, 14, 2, 3), matCrimson);
-  heroCore.position.set(window.innerWidth > 960 ? 1.85 : 0.75, 0.1, -0.5);
+  heroCore.position.set(window.innerWidth > 960 ? 2.45 : 1.35, 0.1, -0.5);
   st1.add(portalOuter, portalInner, heroCore);
   scene.add(st1);
 
@@ -144,7 +144,7 @@ async function initHero3D() {
   for (let i = 0; i < 8; i++) {
     const angle = (i / 8) * Math.PI * 2;
     const box = new THREE.Mesh(moduleGeo, moduleMats[i % 4]);
-    box.position.set(Math.cos(angle) * 3.1, Math.sin(angle) * 2.1, (i % 2 === 0 ? 1.2 : -1.2));
+    box.position.set(Math.cos(angle) * 4.3, Math.sin(angle) * 2.9, (i % 2 === 0 ? 1.2 : -1.2));
     st2.add(box);
   }
   scene.add(st2);
@@ -169,13 +169,13 @@ async function initHero3D() {
   const crystalGeo = new THREE.OctahedronGeometry(0.65, 0);
   const monolithGeo = new THREE.BoxGeometry(0.7, 2.4, 0.35);
   const leftCrystal = new THREE.Mesh(crystalGeo, matOlive);
-  leftCrystal.position.set(-3.1, 0.5, 1.5);
+  leftCrystal.position.set(-4.0, 0.5, 1.5);
   const rightCrystal = new THREE.Mesh(crystalGeo, matViolet);
-  rightCrystal.position.set(3.1, -0.3, -1.2);
+  rightCrystal.position.set(4.0, -0.3, -1.2);
   const leftMono = new THREE.Mesh(monolithGeo, matTeal);
-  leftMono.position.set(-3.4, -0.4, -2.0);
+  leftMono.position.set(-4.0, -0.4, -2.0);
   const rightMono = new THREE.Mesh(monolithGeo, matCrimson);
-  rightMono.position.set(3.4, 0.4, 1.8);
+  rightMono.position.set(4.0, 0.4, 1.8);
   st4.add(leftCrystal, rightCrystal, leftMono, rightMono);
   scene.add(st4);
 
@@ -302,7 +302,7 @@ async function initHero3D() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    heroCore.position.x = width > 960 ? 1.85 : 0.75;
+    heroCore.position.x = width > 960 ? 2.45 : 1.35;
     applyCameraAndWorld();
     renderer.render(scene, camera);
   }
@@ -310,10 +310,10 @@ async function initHero3D() {
   function syncToggleBtn() {
     if (!toggleBtn) return;
     toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    toggleBtn.setAttribute('title', isPaused ? 'Putar 3D' : 'Jeda 3D');
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar animasi 3D' : 'Jeda animasi 3D');
     const icon = toggleBtn.querySelector('i');
-    const label = toggleBtn.querySelector('span');
     if (icon) icon.className = isPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
-    if (label) label.textContent = isPaused ? 'Putar 3D' : 'Jeda 3D';
   }
 
   function startLoop() {

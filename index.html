@@ -76,6 +76,12 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="icon-btn" id="toggleUiBtn" aria-pressed="false" aria-label="Sembunyikan konten untuk melihat 3D penuh" title="Lihat 3D Penuh">
+          <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="toggle3dBtn" aria-pressed="false" aria-label="Jeda atau putar animasi 3D" title="Jeda 3D">
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
         <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema">
           <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
         </button>
@@ -316,17 +322,6 @@
       </a>
     </div>
   </footer>
-
-  <div class="scene-controls">
-    <button type="button" class="btn btn-secondary btn-sm" id="toggleUiBtn" aria-pressed="false">
-      <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
-      <span>Lihat 3D</span>
-    </button>
-    <button type="button" class="btn btn-secondary btn-sm" id="toggle3dBtn" aria-pressed="false">
-      <i class="fa-solid fa-pause" aria-hidden="true"></i>
-      <span>Jeda 3D</span>
-    </button>
-  </div>
 
   <script src="./js/script.js"></script>
   <script type="module" src="./js/hero3d.js"></script>
