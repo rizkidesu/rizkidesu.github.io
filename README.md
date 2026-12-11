@@ -1,114 +1,70 @@
 <p align="center">
-  <a href="" rel="noopener">
- <img width=200px height=200px src="https://i.imgur.com/6wj0hh6.jpg" alt="Project logo"></a>
+  <a href="https://rizkidesu.github.io" rel="noopener">
+    <img width="96" height="96" src="./img/logo.png" alt="Logo RizkiDesu">
+  </a>
 </p>
 
-<h3 align="center">Project Title</h3>
+<h1 align="center">Rizki Putra Utama Endriansyah — Portofolio &amp; CV</h1>
 
-<div align="center">
-
-[![Status](https://img.shields.io/badge/status-active-success.svg)]()
-[![GitHub Issues](https://img.shields.io/github/issues/kylelobo/The-Documentation-Compendium.svg)](https://github.com/kylelobo/The-Documentation-Compendium/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/kylelobo/The-Documentation-Compendium.svg)](https://github.com/kylelobo/The-Documentation-Compendium/pulls)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](/LICENSE)
-
-</div>
+<p align="center">
+  Website portofolio pribadi dan Curriculum Vitae (CV) untuk <strong>Odoo ERP &amp; SIMRS Developer</strong>, Fullstack Web, serta IoT.<br>
+  Live: <a href="https://rizkidesu.github.io">https://rizkidesu.github.io</a>
+</p>
 
 ---
 
-<p align="center"> Few lines describing your project.
-    <br> 
-</p>
+## Fitur Utama
 
-## 📝 Table of Contents
+- **Desain Modern Dark-Tech**: Mendukung **Light & Dark Mode** dengan preferensi tersimpan di `localStorage`.
+- **Konten Dinamis (`data.json`)**: Profil, keahlian, pengalaman kerja, pendidikan, proyek, dan tautan sosial dimuat terpusat dari satu file JSON.
+- **Rekam Jejak & Portofolio Interaktif**: Tab Pengalaman/Pendidikan, filter kategori proyek (`Semua`, `Web & Fullstack`, `IoT & AI`, `Game & Desain`), serta modal detail proyek.
+- **CV PDF Sinkron (`cv.pdf`)**: Dokumen CV format A4 ATS-friendly yang dapat diunduh langsung dari tombol **Unduh CV** dan selaras dengan isi `data.json`.
+- **Responsif**: Tampilan optimal di desktop maupun perangkat mobile.
 
-- [About](#about)
-- [Getting Started](#getting_started)
-- [Deployment](#deployment)
-- [Usage](#usage)
-- [Built Using](#built_using)
-- [TODO](../TODO.md)
-- [Contributing](../CONTRIBUTING.md)
-- [Authors](#authors)
-- [Acknowledgments](#acknowledgement)
+## Struktur Direktori
 
-## 🧐 About <a name = "about"></a>
-
-Write about 1-2 paragraphs describing the purpose of your project.
-
-## 🏁 Getting Started <a name = "getting_started"></a>
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See [deployment](#deployment) for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-What things you need to install the software and how to install them.
-
-```
-Give examples
+```text
+rizkidesu.github.io/
+├── index.html       # Struktur utama halaman portofolio
+├── css/
+│   ├── style.css    # Design tokens (Dark/Light) & layout responsif
+│   └── font-awesome.css
+├── js/
+│   └── script.js    # Pengambilan data.json, filter, modal, tab, dan tema
+├── data.json        # Sumber data CV & portofolio
+├── cv.pdf           # Dokumen CV siap unduh (A4)
+├── img/             # Foto profil, logo, dan gambar proyek
+└── README.md
 ```
 
-### Installing
+## Teknologi
 
-A step by step series of examples that tell you how to get a development env running.
+- **Frontend**: HTML5, CSS3 (CSS Custom Properties), Vanilla JavaScript
+- **Data**: JSON (`data.json`)
+- **Ikon & Tipografi**: Font Awesome, Plus Jakarta Sans, Inter, JetBrains Mono
+- **Hosting**: GitHub Pages
 
-Say what the step will be
+## Menjalankan Secara Lokal
 
-```
-Give the example
-```
+Karena situs ini mengambil data dari `data.json` menggunakan `fetch`, jalankan melalui local web server (bukan membuka `index.html` langsung via `file://`):
 
-And repeat
-
-```
-until finished
-```
-
-End with an example of getting some data out of the system or using it for a little demo.
-
-## 🔧 Running the tests <a name = "tests"></a>
-
-Explain how to run the automated tests for this system.
-
-### Break down into end to end tests
-
-Explain what these tests test and why
-
-```
-Give an example
+```bash
+git clone https://github.com/rizkidesu/rizkidesu.github.io.git
+cd rizkidesu.github.io
+python3 -m http.server 8000
 ```
 
-### And coding style tests
+Lalu buka `http://localhost:8000` di browser.
 
-Explain what these tests test and why
+## Memperbarui Konten CV
 
-```
-Give an example
-```
+1. Edit data profil, pengalaman, pendidikan, keahlian, atau proyek di `data.json`.
+2. Pastikan format JSON tetap valid (`python3 -m json.tool data.json > /dev/null`).
+3. Perbarui `cv.pdf` agar tetap sinkron dengan `data.json`.
 
-## 🎈 Usage <a name="usage"></a>
+## Penulis & Kontak
 
-Add notes about how to use the system.
-
-## 🚀 Deployment <a name = "deployment"></a>
-
-Add additional notes about how to deploy this on a live system.
-
-## ⛏️ Built Using <a name = "built_using"></a>
-
-- [MongoDB](https://www.mongodb.com/) - Database
-- [Express](https://expressjs.com/) - Server Framework
-- [VueJs](https://vuejs.org/) - Web Framework
-- [NodeJs](https://nodejs.org/en/) - Server Environment
-
-## ✍️ Authors <a name = "authors"></a>
-
-- [@kylelobo](https://github.com/kylelobo) - Idea & Initial work
-
-See also the list of [contributors](https://github.com/kylelobo/The-Documentation-Compendium/contributors) who participated in this project.
-
-## 🎉 Acknowledgements <a name = "acknowledgement"></a>
-
-- Hat tip to anyone whose code was used
-- Inspiration
-- References
+- **Rizki Putra Utama Endriansyah**
+- GitHub: [@RizkiDesu](https://github.com/RizkiDesu)
+- LinkedIn: [rizki-desu-018858196](https://www.linkedin.com/in/rizki-desu-018858196)
+- Email: `rizkiutama379@gmail.com`
