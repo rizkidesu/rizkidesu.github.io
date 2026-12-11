@@ -1,7 +1,3 @@
-/**
- * RizkiDesu Portfolio Application Script
- */
-
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNav();
@@ -12,8 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 let globalProjectsData = [];
+let ownerEmail = 'rizkiutama379@gmail.com';
+let lastFocusedElement = null;
 
-// Theme Toggle (Light / Dark)
 function initTheme() {
   const toggleBtn = document.getElementById('themeToggle');
   const themeIcon = document.getElementById('themeIcon');
@@ -23,8 +20,7 @@ function initTheme() {
     themeIcon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
   };
 
-  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-  syncIcon(currentTheme);
+  syncIcon(document.documentElement.getAttribute('data-theme') || 'dark');
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
@@ -34,19 +30,18 @@ function initTheme() {
       try {
         localStorage.setItem('theme', nextTheme);
       } catch (e) {
-        // Ignore storage restrictions
+        // Storage may be blocked in private browsing contexts.
       }
       syncIcon(nextTheme);
     });
   }
 }
 
-// Fetch portfolio data from data.json
 async function fetchData() {
   try {
     const response = await fetch('data.json');
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
 
@@ -63,22 +58,40 @@ async function fetchData() {
     });
 
     const statProjects = document.getElementById('stat-projects');
-    if (statProjects && globalProjectsData.length > 0) {
-      statProjects.textContent = `${globalProjectsData.length}+`;
+    if (statProjects) {
+      statProjects.textContent = `${globalProjectsData.length} Proyek`;
     }
 
     displayProjects(globalProjectsData, 'all');
     initPortfolioFilters();
   } catch (error) {
-    console.error('Error loading portfolio data:', error);
+    console.error('Gagal memuat data.json:', error);
+    renderLoadError('experience-item', 'Gagal memuat riwayat pengalaman.');
+    renderLoadError('education-item', 'Gagal memuat riwayat pendidikan.');
+    renderLoadError('dataContainer', 'Gagal memuat daftar proyek.');
   }
 }
 
-// Display Hero & About Profile Information
+function renderLoadError(containerId, message) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = `
+    <div class="state-error" role="alert">
+      <span>${message}</span>
+      <button type="button" class="btn btn-secondary btn-sm retry-btn">Coba Lagi</button>
+    </div>
+  `;
+  const retryBtn = el.querySelector('.retry-btn');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', fetchData);
+  }
+}
+
 function displayProfile(data) {
   data.forEach(item => {
     if (item.Abouts && item.Abouts.length > 0) {
       const about = item.Abouts[0];
+      if (about.email) ownerEmail = about.email;
 
       const heroNama = document.getElementById('hero-nama');
       const heroWhatMe = document.getElementById('hero-whatMe');
@@ -96,24 +109,15 @@ function displayProfile(data) {
 
       const contactData = document.getElementById('contact-data');
       if (contactData) {
+        const cleanPhone = (about.phone || '').replace(/\s+/g, '');
         contactData.innerHTML = `
           <div class="contact-card">
-            <div class="contact-icon">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            </div>
-            <div class="contact-meta">
-              <span class="contact-label">Email</span>
-              <p class="contact-value"><a href="mailto:${about.email}">${about.email}</a></p>
-            </div>
+            <span class="contact-label">Email</span>
+            <p class="contact-value"><a href="mailto:${about.email}">${about.email}</a></p>
           </div>
           <div class="contact-card">
-            <div class="contact-icon">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            </div>
-            <div class="contact-meta">
-              <span class="contact-label">Telepon / WhatsApp</span>
-              <p class="contact-value"><a href="tel:${about.phone.replace(/\s+/g, '')}">${about.phone}</a></p>
-            </div>
+            <span class="contact-label">Telepon / WhatsApp</span>
+            <p class="contact-value"><a href="tel:${cleanPhone}">${about.phone}</a></p>
           </div>
         `;
       }
@@ -121,48 +125,25 @@ function displayProfile(data) {
   });
 }
 
-// Display Skills Badges
 function displaySkills(data) {
   const skillsContainer = document.getElementById('skills-items');
   if (!skillsContainer) return;
 
-  const skillIcons = {
-    'odoo erp': 'fa-solid fa-gears',
-    'odoo': 'fa-solid fa-gears',
-    'python': 'fa-brands fa-python',
-    'postgresql': 'fa-solid fa-database',
-    'javascript': 'fa-brands fa-js',
-    'javascripts': 'fa-brands fa-js',
-    'xml & qweb': 'fa-solid fa-code',
-    'owl': 'fa-solid fa-cubes',
-    'rest api (bpjs & satusehat)': 'fa-solid fa-plug',
-    'bootstrap': 'fa-brands fa-bootstrap',
-    'iot (esp8266)': 'fa-solid fa-microchip',
-    'iot': 'fa-solid fa-microchip',
-    'git & docker': 'fa-brands fa-docker',
-    'desain grafis': 'fa-solid fa-palette',
-    'perencanaan & pengorganisasian': 'fa-solid fa-diagram-project'
-  };
-
-  let html = '';
+  let items = [];
   data.forEach(item => {
-    if (item.skills) {
-      item.skills.forEach(skill => {
-        const key = skill.toLowerCase().trim();
-        const iconClass = skillIcons[key] || 'fa-solid fa-check-circle';
-        html += `
-          <div class="skill-badge">
-            <i class="${iconClass}" aria-hidden="true"></i>
-            <span>${skill}</span>
-          </div>
-        `;
-      });
-    }
+    if (item.skills) items = item.skills;
   });
-  skillsContainer.innerHTML = html;
+
+  if (items.length === 0) {
+    skillsContainer.innerHTML = '<li class="state-msg">Belum ada daftar keahlian.</li>';
+    return;
+  }
+
+  skillsContainer.innerHTML = items
+    .map(skill => `<li class="skill-tag">${skill}</li>`)
+    .join('');
 }
 
-// Display Social Media Links
 function displaySocialMedia(data) {
   const socialHero = document.getElementById('sociallinks');
   const socialContact = document.getElementById('contact-sociallinks');
@@ -184,140 +165,184 @@ function displaySocialMedia(data) {
   if (socialContact) socialContact.innerHTML = html;
 }
 
-// Display Educations Timeline
 function displayEducations(data) {
   const container = document.getElementById('education-item');
   if (!container) return;
 
-  let html = '';
+  let list = [];
   data.forEach(item => {
-    if (item.educations) {
-      item.educations.forEach(edu => {
-        let listHtml = '';
-        if (edu.list && edu.list.length > 0) {
-          listHtml = '<ul class="timeline-bullets">';
-          edu.list.forEach(bullet => {
-            listHtml += `<li>${bullet}</li>`;
-          });
-          listHtml += '</ul>';
-        }
-
-        html += `
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="timeline-date">${edu.tahun}</span>
-              </div>
-              <h3 class="timeline-title">${edu.jurusan}</h3>
-              <div class="timeline-company">${edu.instansi} &bull; <span class="timeline-gpa">${edu.nilaiAkhir}</span></div>
-              <p class="timeline-desc">${edu.deskripsi}</p>
-              ${listHtml}
-            </div>
-          </div>
-        `;
-      });
-    }
+    if (item.educations) list = item.educations;
   });
-  container.innerHTML = html;
+
+  if (list.length === 0) {
+    container.innerHTML = '<p class="state-msg">Belum ada data pendidikan.</p>';
+    return;
+  }
+
+  container.innerHTML = list.map(edu => {
+    const bullets = edu.list && edu.list.length > 0
+      ? `<ul class="ledger-bullets">${edu.list.map(b => `<li>${b}</li>`).join('')}</ul>`
+      : '';
+
+    return `
+      <article class="ledger-row">
+        <div class="ledger-meta">
+          <span class="ledger-date">${edu.tahun}</span>
+          <span class="ledger-tag">${edu.nilaiAkhir}</span>
+        </div>
+        <div>
+          <h3 class="ledger-title">${edu.jurusan}</h3>
+          <div class="ledger-org">${edu.instansi}</div>
+          <p class="ledger-desc">${edu.deskripsi}</p>
+          ${bullets}
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
-// Display Experiences Timeline
 function displayExperiences(data) {
   const container = document.getElementById('experience-item');
   if (!container) return;
 
-  let html = '';
+  let list = [];
   data.forEach(item => {
     const expList = item.experiences || item.eperiences;
-    if (expList) {
-      expList.forEach(exp => {
-        const isCurrent = (exp.tahun || '').toLowerCase().includes('sekarang');
-        let listHtml = '';
-        if (exp.list && exp.list.length > 0) {
-          listHtml = '<ul class="timeline-bullets">';
-          exp.list.forEach(bullet => {
-            listHtml += `<li>${bullet}</li>`;
-          });
-          listHtml += '</ul>';
-        }
-
-        html += `
-          <div class="timeline-item ${isCurrent ? 'is-current' : ''}">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="timeline-date">${exp.tahun}</span>
-                ${isCurrent ? '<span class="current-badge">Saat Ini</span>' : ''}
-              </div>
-              <h3 class="timeline-title">${exp.posisi}</h3>
-              <div class="timeline-company">${exp.instansi}</div>
-              <p class="timeline-desc">${exp.deskripsi}</p>
-              ${listHtml}
-            </div>
-          </div>
-        `;
-      });
-    }
+    if (expList) list = expList;
   });
-  container.innerHTML = html;
+
+  if (list.length === 0) {
+    container.innerHTML = '<p class="state-msg">Belum ada data pengalaman.</p>';
+    return;
+  }
+
+  container.innerHTML = list.map(exp => {
+    const isCurrent = (exp.tahun || '').toLowerCase().includes('sekarang');
+    const bullets = exp.list && exp.list.length > 0
+      ? `<ul class="ledger-bullets">${exp.list.map(b => `<li>${b}</li>`).join('')}</ul>`
+      : '';
+
+    return `
+      <article class="ledger-row">
+        <div class="ledger-meta">
+          <span class="ledger-date">${exp.tahun}</span>
+          ${isCurrent ? '<span class="ledger-tag">Saat ini</span>' : ''}
+        </div>
+        <div>
+          <h3 class="ledger-title">${exp.posisi}</h3>
+          <div class="ledger-org">${exp.instansi}</div>
+          <p class="ledger-desc">${exp.deskripsi}</p>
+          ${bullets}
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
-// Display Projects with Category Filtering
+function categorizeProject(proj) {
+  const techLower = proj.teknologi.toLowerCase();
+  const titleLower = proj.namaproject.toLowerCase();
+  if (techLower.includes('esp') || techLower.includes('iot') || techLower.includes('flask') || titleLower.includes('kwh') || titleLower.includes('katarak')) {
+    return 'iot';
+  }
+  if (techLower.includes('blender') || techLower.includes('photoshop') || techLower.includes('figma') || titleLower.includes('3d') || titleLower.includes('2d') || titleLower.includes('alien')) {
+    return 'design';
+  }
+  return 'web';
+}
+
 function displayProjects(projects, filterCategory = 'all') {
   const container = document.getElementById('dataContainer');
   if (!container) return;
 
   const badgeLabels = {
-    web: 'WEB',
+    web: 'Web & Fullstack',
     iot: 'IoT & AI',
-    design: 'DESAIN'
+    design: 'Game & Desain'
   };
+
+  const indexed = projects
+    .map((proj, index) => ({ proj, index, category: categorizeProject(proj) }))
+    .filter(entry => filterCategory === 'all' || entry.category === filterCategory);
+
+  if (indexed.length === 0) {
+    container.innerHTML = '<p class="state-msg">Tidak ada proyek dalam kategori ini.</p>';
+    return;
+  }
 
   let html = '';
 
-  projects.forEach((proj, index) => {
-    const techLower = proj.teknologi.toLowerCase();
-    const titleLower = proj.namaproject.toLowerCase();
+  if (filterCategory === 'all' && indexed.length > 2) {
+    const featured = indexed.slice(0, 2);
+    const archive = indexed.slice(2);
 
-    let category = 'web';
-    if (techLower.includes('esp') || techLower.includes('iot') || techLower.includes('flask') || titleLower.includes('kwh') || titleLower.includes('katarak')) {
-      category = 'iot';
-    } else if (techLower.includes('blender') || techLower.includes('photoshop') || techLower.includes('figma') || titleLower.includes('3d') || titleLower.includes('2d') || titleLower.includes('alien')) {
-      category = 'design';
-    }
-
-    if (filterCategory !== 'all' && filterCategory !== category) {
-      return;
-    }
-
-    const techArray = proj.teknologi.split(',').slice(0, 3);
-    const techTagsHtml = techArray.map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
-
-    html += `
-      <article class="portfolio-card" data-category="${category}">
-        <div class="portfolio-thumb">
-          <img src="${proj.imglokasi}" alt="${proj.namaproject}" loading="lazy">
-          <span class="portfolio-badge">${badgeLabels[category]}</span>
-        </div>
-        <div class="portfolio-body">
-          <h3 class="portfolio-title">${proj.namaproject}</h3>
-          <p class="portfolio-desc-short">${proj.deskripsi}</p>
-          <div class="portfolio-footer">
-            <div class="portfolio-tech-tags">
-              ${techTagsHtml}
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm view-project-btn" data-index="${index}">
-              Detail <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </button>
+    html += '<div class="featured-grid">';
+    featured.forEach(({ proj, index, category }) => {
+      const tags = proj.teknologi.split(',').slice(0, 3).map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
+      html += `
+        <article class="featured-card">
+          <div class="featured-thumb">
+            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" loading="lazy">
           </div>
-        </div>
-      </article>
-    `;
-  });
+          <div class="featured-body">
+            <span class="project-kicker">${badgeLabels[category]} &bull; ${proj.dibuatpada}</span>
+            <h3 class="featured-title">${proj.namaproject}</h3>
+            <p class="featured-desc">${proj.deskripsi}</p>
+            <div class="card-footer">
+              <div class="tech-tags">${tags}</div>
+              <button type="button" class="btn btn-secondary btn-sm view-project-btn" data-index="${index}">
+                Detail
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+    html += '</div>';
 
-  if (html === '') {
-    html = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Tidak ada proyek dalam kategori ini.</div>`;
+    html += '<h3 class="archive-heading">Karya &amp; Eksplorasi Lainnya</h3>';
+    html += '<div class="archive-list">';
+    archive.forEach(({ proj, index, category }) => {
+      const tags = proj.teknologi.split(',').slice(0, 3).map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
+      html += `
+        <article class="archive-row">
+          <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="96" height="64" loading="lazy" class="archive-thumb">
+          <div>
+            <h4 class="archive-title">${proj.namaproject}</h4>
+            <p class="archive-meta">${proj.role} &bull; ${badgeLabels[category]} &bull; ${proj.dibuatpada}</p>
+            <div class="tech-tags">${tags}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm view-project-btn" data-index="${index}">
+            Lihat Detail
+          </button>
+        </article>
+      `;
+    });
+    html += '</div>';
+  } else {
+    html += '<div class="featured-grid">';
+    indexed.forEach(({ proj, index, category }) => {
+      const tags = proj.teknologi.split(',').slice(0, 3).map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
+      html += `
+        <article class="featured-card">
+          <div class="featured-thumb">
+            <img src="${proj.imglokasi}" alt="${proj.namaproject}" width="640" height="400" loading="lazy">
+          </div>
+          <div class="featured-body">
+            <span class="project-kicker">${badgeLabels[category]} &bull; ${proj.dibuatpada}</span>
+            <h3 class="featured-title">${proj.namaproject}</h3>
+            <p class="featured-desc">${proj.deskripsi}</p>
+            <div class="card-footer">
+              <div class="tech-tags">${tags}</div>
+              <button type="button" class="btn btn-secondary btn-sm view-project-btn" data-index="${index}">
+                Detail
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+    html += '</div>';
   }
 
   container.innerHTML = html;
@@ -326,28 +351,24 @@ function displayProjects(projects, filterCategory = 'all') {
     btn.addEventListener('click', (e) => {
       const idx = e.currentTarget.getAttribute('data-index');
       if (idx !== null && globalProjectsData[idx]) {
-        openProjectModal(globalProjectsData[idx]);
+        openProjectModal(globalProjectsData[idx], e.currentTarget);
       }
     });
   });
 }
 
-// Category Filter Click Handler
 function initPortfolioFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       filterBtns.forEach(b => b.classList.remove('active'));
       e.currentTarget.classList.add('active');
-
-      const filterValue = e.currentTarget.getAttribute('data-filter');
-      displayProjects(globalProjectsData, filterValue);
+      displayProjects(globalProjectsData, e.currentTarget.getAttribute('data-filter'));
     });
   });
 }
 
-// Modal Popup Handlers
-function openProjectModal(project) {
+function openProjectModal(project, triggerEl) {
   const modal = document.getElementById('portfolioModal');
   const modalImg = document.getElementById('modalImg');
   const modalTitle = document.getElementById('modalTitle');
@@ -356,8 +377,10 @@ function openProjectModal(project) {
   const modalTechChips = document.getElementById('modalTechChips');
   const modalDesc = document.getElementById('modalDesc');
   const modalLink = document.getElementById('modalLink');
+  const closeBtn = document.getElementById('modalCloseBtn');
 
   if (!modal) return;
+  lastFocusedElement = triggerEl || document.activeElement;
 
   if (modalImg) {
     modalImg.src = project.imglokasi;
@@ -378,6 +401,10 @@ function openProjectModal(project) {
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('hide-scrolling');
+
+  if (closeBtn) {
+    closeBtn.focus();
+  }
 }
 
 function closeProjectModal() {
@@ -386,6 +413,10 @@ function closeProjectModal() {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('hide-scrolling');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
   }
 }
 
@@ -412,31 +443,40 @@ function initModalEvents() {
   });
 }
 
-// Initialize Tab Switcher (Experience vs Education)
 function initTabs() {
-  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
   const tabPanels = document.querySelectorAll('.tab-panel');
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      tabPanels.forEach(c => c.classList.remove('active'));
+  const activateTab = (btn) => {
+    tabBtns.forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    tabPanels.forEach(p => p.classList.remove('active'));
 
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const targetTabId = btn.getAttribute('data-tab');
-      const targetContent = document.getElementById(targetTabId);
-      if (targetContent) {
-        targetContent.classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const targetPanel = document.getElementById(btn.getAttribute('data-tab'));
+    if (targetPanel) {
+      targetPanel.classList.add('active');
+    }
+  };
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight'
+          ? (idx + 1) % tabBtns.length
+          : (idx - 1 + tabBtns.length) % tabBtns.length;
+        tabBtns[nextIdx].focus();
+        activateTab(tabBtns[nextIdx]);
       }
     });
   });
 }
 
-// Initialize Navigation & Mobile Drawer
 function initNav() {
   const navToggler = document.getElementById('navToggler');
   const navLinks = document.getElementById('navLinks');
@@ -468,10 +508,8 @@ function initNav() {
 
   window.addEventListener('scroll', () => {
     let current = '';
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 150;
-      if (window.scrollY >= sectionTop) {
+    document.querySelectorAll('section').forEach(section => {
+      if (window.scrollY >= section.offsetTop - 150) {
         current = section.getAttribute('id');
       }
     });
@@ -485,27 +523,31 @@ function initNav() {
   });
 }
 
-// Initialize Contact Form
 function initContactForm() {
   const form = document.getElementById('contactForm');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span>Mengirim...</span>';
+  const feedback = document.getElementById('contactFeedback');
+  if (!form) return;
 
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> <span>Pesan Terkirim!</span>';
-          form.reset();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const subject = document.getElementById('contactSubject').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
 
-          setTimeout(() => {
-            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Kirim Pesan</span>';
-          }, 3000);
-        }, 800);
-      }
-    });
-  }
+    const body = `Nama: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailtoUrl = `mailto:${ownerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Use a temporary link so static hosting opens the user's real mail client instead of faking delivery.
+    const tmpLink = document.createElement('a');
+    tmpLink.href = mailtoUrl;
+    tmpLink.style.display = 'none';
+    document.body.appendChild(tmpLink);
+    tmpLink.click();
+    document.body.removeChild(tmpLink);
+
+    if (feedback) {
+      feedback.innerHTML = `Membuka aplikasi email Anda. Jika tidak terbuka otomatis, <a href="${mailtoUrl}">klik di sini untuk mengirim email ke ${ownerEmail}</a>.`;
+    }
+  });
 }

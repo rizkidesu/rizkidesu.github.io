@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h1 align="center">Rizki Putra Utama Endriansyah — Portofolio &amp; CV</h1>
+<h1 align="center">Rizki Putra Utama Endriansyah: Portofolio &amp; CV</h1>
 
 <p align="center">
   Website portofolio pribadi dan Curriculum Vitae (CV) untuk <strong>Odoo ERP &amp; SIMRS Developer</strong>, Fullstack Web, serta IoT.<br>

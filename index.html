@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rizki Putra Utama | Odoo ERP &amp; SIMRS Developer</title>
-  <meta name="description" content="Portofolio &amp; CV Rizki Putra Utama Endriansyah — Odoo ERP &amp; SIMRS Developer, Fullstack Web, serta IoT.">
+  <meta name="description" content="Portofolio dan CV Rizki Putra Utama Endriansyah: Odoo ERP dan SIMRS Developer, Fullstack Web, serta IoT.">
   <link rel="icon" href="./img/logo.png" type="image/png">
 
-  <!-- Prevent theme flash before paint -->
   <script>
     (function () {
       try {
@@ -20,28 +19,22 @@
     })();
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 
-  <!-- Icons: Local fallback + Font Awesome 6 -->
   <link rel="stylesheet" href="./css/font-awesome.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-radial" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
-  <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Beranda RizkiDesu">
         <img src="./img/logo.png" alt="Logo RizkiDesu" class="brand-logo" width="32" height="32">
-        <span class="brand-text">Rizki<span class="accent-text">Desu</span></span>
+        <span class="brand-text">RizkiDesu</span>
       </a>
 
       <nav class="nav-menu" id="navLinks" aria-label="Navigasi Utama">
@@ -54,170 +47,154 @@
 
       <div class="nav-actions">
         <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema">
-          <i class="fa-solid fa-sun" id="themeIcon"></i>
+          <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
         </button>
-        <a href="./cv.pdf" target="_blank" rel="noopener noreferrer" download="CV-Rizki-Putra-Utama.pdf" class="btn btn-primary btn-sm nav-cv-btn">
-          <i class="fa-solid fa-file-arrow-down"></i>
+        <a href="./cv.pdf" target="_blank" rel="noopener noreferrer" download="CV-Rizki-Putra-Utama.pdf" class="btn btn-primary btn-sm nav-cv-btn" aria-label="Unduh CV dalam format PDF">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
           <span>Unduh CV</span>
         </a>
-        <button type="button" class="icon-btn nav-toggler" id="navToggler" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="btn btn-secondary btn-sm nav-toggler" id="navToggler" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <span>Menu</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
+  <main id="main-content">
     <section class="hero section" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hero-whatMe">Odoo ERP &amp; SIMRS Developer</span>
-          </div>
-
-          <h1 class="hero-title">
-            Halo, Saya <br>
-            <span class="accent-gradient" id="hero-nama">Rizki Putra Utama Endriansyah</span>
-          </h1>
+          <h1 class="hero-title" id="hero-nama">Rizki Putra Utama Endriansyah</h1>
+          <p class="hero-role" id="hero-whatMe">Odoo ERP &amp; SIMRS Developer</p>
 
           <p class="hero-desc" id="hero-desc">
-            Mengembangkan sistem ERP berbasis Odoo untuk Sistem Informasi Manajemen Rumah Sakit (SIMRS), integrasi bridging BPJS Kesehatan &amp; SATUSEHAT, aplikasi web modern, serta solusi IoT.
+            Mengembangkan sistem ERP berbasis Odoo untuk Sistem Informasi Manajemen Rumah Sakit (SIMRS), integrasi bridging BPJS Kesehatan dan SATUSEHAT, aplikasi web, serta perangkat IoT.
           </p>
 
           <div class="hero-cta">
             <a href="./cv.pdf" target="_blank" rel="noopener noreferrer" download="CV-Rizki-Putra-Utama.pdf" class="btn btn-primary">
-              <i class="fa-solid fa-file-pdf"></i>
+              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
               <span>Unduh CV (PDF)</span>
             </a>
             <a href="#contact" class="btn btn-secondary">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span>Hubungi Saya</span>
+              <span>Kirim Email / Hubungi</span>
             </a>
           </div>
 
-          <div class="hero-metrics" aria-label="Ringkasan Pencapaian">
-            <div class="metric-chip">
-              <span class="metric-value">2+ Tahun</span>
-              <span class="metric-label">Odoo &amp; SIMRS</span>
+          <dl class="hero-facts" aria-label="Ringkasan Fakta">
+            <div class="fact-item">
+              <dt>Peran Aktif</dt>
+              <dd>Sejak Jun 2024</dd>
             </div>
-            <div class="metric-chip">
-              <span class="metric-value" id="stat-projects">7+</span>
-              <span class="metric-label">Proyek Selesai</span>
+            <div class="fact-item">
+              <dt>Karya Tercatat</dt>
+              <dd id="stat-projects">7 Proyek</dd>
             </div>
-            <div class="metric-chip">
-              <span class="metric-value">3.56</span>
-              <span class="metric-label">IPK S1 Informatika</span>
+            <div class="fact-item">
+              <dt>Pendidikan</dt>
+              <dd>IPK 3.56 / 4.00</dd>
             </div>
-          </div>
+          </dl>
 
           <div class="social-row" id="sociallinks" aria-label="Tautan Media Sosial"></div>
         </div>
 
-        <div class="hero-visual">
+        <figure class="hero-visual">
           <div class="profile-frame">
-            <img src="./img/pp4.jpg" alt="Foto Profil Rizki Putra Utama Endriansyah" class="profile-img" id="hero-img">
-            <div class="profile-badge">
-              <i class="fa-solid fa-gears" aria-hidden="true"></i>
-              <div>
-                <strong>Odoo ERP &amp; SIMRS</strong>
-                <span>BPJS &amp; SATUSEHAT Bridging</span>
-              </div>
-            </div>
+            <img src="./img/pp4.jpg" alt="Foto profil Rizki Putra Utama Endriansyah" width="360" height="400" fetchpriority="high" class="profile-img" id="hero-img">
+            <figcaption class="profile-caption">
+              <strong>Malang, Jawa Timur</strong>
+              <span>PT Cendana Teknika Utama</span>
+            </figcaption>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
 
-    <!-- About & Skills Section -->
-    <section class="section" id="about">
+    <section class="section section-rule" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">01 / PROFIL</span>
           <h2 class="section-title">Tentang Saya &amp; Keahlian</h2>
-          <p class="section-subtitle">Latar belakang akademik, fokus teknis, dan teknologi yang saya gunakan.</p>
+          <p class="section-subtitle">Latar belakang akademik, fokus pekerjaan saat ini, dan teknologi yang biasa digunakan.</p>
         </div>
 
         <div class="about-grid">
           <div class="about-media">
-            <img src="./img/about-img.png" alt="Ilustrasi Profil Rizki Putra Utama" id="IMG-about-img" loading="lazy">
+            <img src="./img/about-img.png" alt="Potret Rizki Putra Utama" width="400" height="400" loading="lazy" id="IMG-about-img">
           </div>
 
           <div class="about-body">
-            <p class="about-lead" id="P-about">
-              Memuat profil...
-            </p>
+            <p class="about-lead" id="P-about">Memuat profil...</p>
 
             <div class="skills-block">
-              <h3 class="subsection-title">
-                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                <span>Keahlian &amp; Tech Stack</span>
-              </h3>
-              <div class="skills-grid" id="skills-items"></div>
+              <h3 class="subsection-title">Keahlian &amp; Tech Stack</h3>
+              <ul class="skills-list" id="skills-items"></ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience & Education Section -->
-    <section class="section" id="experience">
+    <section class="section section-rule" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">02 / REKAM JEJAK</span>
-          <h2 class="section-title">Pengalaman &amp; Pendidikan</h2>
-          <p class="section-subtitle">Perjalanan karir profesional, organisasi, dan latar belakang akademik.</p>
+        <div class="section-header section-header-row">
+          <div>
+            <h2 class="section-title">Pengalaman &amp; Pendidikan</h2>
+            <p class="section-subtitle">Riwayat pekerjaan profesional, organisasi kampus, dan pendidikan formal.</p>
+          </div>
+
+          <div class="tabs-bar" role="tablist" aria-label="Pilih Pengalaman atau Pendidikan">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-exp" id="btn-tab-exp" data-tab="tab-exp">
+              Pengalaman
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-edu" id="btn-tab-edu" data-tab="tab-edu">
+              Pendidikan
+            </button>
+          </div>
         </div>
 
-        <div class="tabs-bar" role="tablist" aria-label="Pilih Pengalaman atau Pendidikan">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-exp" data-tab="tab-exp">
-            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-            <span>Pengalaman Kerja &amp; Organisasi</span>
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-edu" data-tab="tab-edu">
-            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-            <span>Pendidikan</span>
-          </button>
+        <div class="tab-panel active" id="tab-exp" role="tabpanel" aria-labelledby="btn-tab-exp">
+          <div class="ledger" id="experience-item">
+            <p class="state-msg">Memuat data pengalaman...</p>
+          </div>
         </div>
 
-        <div class="tab-panel active" id="tab-exp" role="tabpanel">
-          <div class="timeline" id="experience-item"></div>
-        </div>
-
-        <div class="tab-panel" id="tab-edu" role="tabpanel">
-          <div class="timeline" id="education-item"></div>
+        <div class="tab-panel" id="tab-edu" role="tabpanel" aria-labelledby="btn-tab-edu">
+          <div class="ledger" id="education-item">
+            <p class="state-msg">Memuat data pendidikan...</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section class="section" id="portfolio">
+    <section class="section section-rule" id="portfolio">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">03 / KARYA</span>
-          <h2 class="section-title">Portofolio Proyek</h2>
-          <p class="section-subtitle">Pilihan proyek pengembangan perangkat lunak, sistem IoT, AI, dan desain.</p>
+        <div class="section-header section-header-row">
+          <div>
+            <h2 class="section-title">Portofolio Proyek</h2>
+            <p class="section-subtitle">Proyek perangkat lunak, integrasi IoT, computer vision, dan desain.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter Kategori Proyek">
+            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; Fullstack</button>
+            <button type="button" class="filter-btn" data-filter="iot">IoT &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="design">Game &amp; Desain</button>
+          </div>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter Kategori Proyek">
-          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-          <button type="button" class="filter-btn" data-filter="web">Web &amp; Fullstack</button>
-          <button type="button" class="filter-btn" data-filter="iot">IoT &amp; AI</button>
-          <button type="button" class="filter-btn" data-filter="design">Game &amp; Desain</button>
+        <div id="dataContainer">
+          <p class="state-msg">Memuat daftar proyek...</p>
         </div>
-
-        <div class="portfolio-grid" id="dataContainer"></div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact">
+    <section class="section section-rule" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">04 / KONTAK</span>
           <h2 class="section-title">Hubungi Saya</h2>
-          <p class="section-subtitle">Terbuka untuk diskusi proyek ERP Odoo, SIMRS, pengembangan web, dan kolaborasi teknis.</p>
+          <p class="section-subtitle">Untuk diskusi proyek ERP Odoo, SIMRS, pengembangan web, atau peluang kerja sama.</p>
         </div>
 
         <div class="contact-grid">
@@ -225,23 +202,13 @@
             <div id="contact-data" class="contact-cards-stack"></div>
 
             <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              </div>
-              <div class="contact-meta">
-                <span class="contact-label">Lokasi</span>
-                <p class="contact-value">Malang, Jawa Timur, Indonesia</p>
-              </div>
+              <span class="contact-label">Lokasi</span>
+              <p class="contact-value">Malang, Jawa Timur, Indonesia</p>
             </div>
 
             <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-              </div>
-              <div class="contact-meta">
-                <span class="contact-label">Media Sosial</span>
-                <div class="social-row social-row-sm" id="contact-sociallinks"></div>
-              </div>
+              <span class="contact-label">Media Sosial</span>
+              <div class="social-row social-row-sm" id="contact-sociallinks"></div>
             </div>
           </div>
 
@@ -263,12 +230,13 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="contactMessage">Pesan</label>
-                <textarea id="contactMessage" class="form-control" rows="4" placeholder="Tuliskan detail pesan Anda..." required></textarea>
+                <textarea id="contactMessage" class="form-control" rows="4" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
               </div>
               <button type="submit" class="btn btn-primary btn-full">
                 <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                <span>Kirim Pesan</span>
+                <span>Buka Email &amp; Kirim</span>
               </button>
+              <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
@@ -276,14 +244,13 @@
     </section>
   </main>
 
-  <!-- Project Detail Modal -->
   <div class="modal-overlay" id="portfolioModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup detail proyek">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
       <div class="modal-media">
-        <img id="modalImg" src="" alt="Pratinjau Proyek">
+        <img id="modalImg" src="" alt="Pratinjau Proyek" width="640" height="360">
       </div>
       <div class="modal-content">
         <h3 class="modal-title" id="modalTitle">Judul Proyek</h3>
@@ -301,21 +268,20 @@
         <p class="modal-desc" id="modalDesc">-</p>
         <div class="modal-actions">
           <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Buka Repositori / Tautan</span>
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            <span>Buka Tautan / Repositori</span>
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <p class="footer-copy">&copy; 2026 Rizki Putra Utama Endriansyah (RizkiDesu).</p>
-      <a href="#home" class="back-top" aria-label="Kembali ke atas">
+      <a href="#home" class="back-top">
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-        <span>Ke Atas</span>
+        <span>Kembali ke atas</span>
       </a>
     </div>
   </footer>
