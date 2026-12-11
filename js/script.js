@@ -25,7 +25,7 @@ function initPortal() {
       portalEl.setAttribute('aria-hidden', 'true');
       setTimeout(() => {
         portalEl.hidden = true;
-      }, 520);
+      }, 920);
     }
   };
 
@@ -563,7 +563,7 @@ function initStations() {
     setTimeout(() => {
       isTransitioning = false;
       wheelAccum = 0;
-    }, 650);
+    }, 1050);
   };
 
   const stepStation = (delta) => {

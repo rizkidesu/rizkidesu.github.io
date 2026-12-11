@@ -228,6 +228,8 @@ async function initHero3D() {
   let isPaused = reducedMotion;
   let targetStationProgress = 0;
   let flightProgress = 0;
+  let targetPointerX = 0;
+  let targetPointerY = 0;
   let pointerX = 0;
   let pointerY = 0;
   let idleTime = 0;
@@ -236,7 +238,7 @@ async function initHero3D() {
 
   function applyCameraAndWorld(dt = 0.016) {
     if (hasEntered && entryProgress < 1) {
-      entryProgress = Math.min(1, entryProgress + dt * 1.15);
+      entryProgress = Math.min(1, entryProgress + dt * 0.62);
     }
     const easedEntry = 1 - Math.pow(1 - entryProgress, 3);
     const baseZ = lerp(11.5, 5.4, easedEntry);
@@ -244,9 +246,9 @@ async function initHero3D() {
     const flightX = Math.sin(flightProgress * Math.PI * 2) * 0.55 * easedEntry;
 
     const speed = Math.abs(targetStationProgress - flightProgress);
-    const targetFov = 48 + Math.min(14, speed * 38);
+    const targetFov = 48 + Math.min(9, speed * 24);
     if (Math.abs(camera.fov - targetFov) > 0.05) {
-      camera.fov = lerp(camera.fov, targetFov, 0.14);
+      camera.fov = lerp(camera.fov, targetFov, 0.06);
       camera.updateProjectionMatrix();
     }
 
@@ -284,8 +286,11 @@ async function initHero3D() {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
 
-    const smoothFactor = 1 - Math.exp(-4.8 * dt);
+    const smoothFactor = 1 - Math.exp(-2.1 * dt);
+    const lookFactor = 1 - Math.exp(-4.0 * dt);
     flightProgress = lerp(flightProgress, targetStationProgress, smoothFactor);
+    pointerX = lerp(pointerX, targetPointerX, lookFactor);
+    pointerY = lerp(pointerY, targetPointerY, lookFactor);
     idleTime += dt;
     applyCameraAndWorld(dt);
     renderer.render(scene, camera);
@@ -344,8 +349,8 @@ async function initHero3D() {
 
   window.addEventListener('pointermove', (e) => {
     if (window.innerWidth <= 960 || isPaused) return;
-    pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-    pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    targetPointerX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetPointerY = (e.clientY / window.innerHeight) * 2 - 1;
   });
 
   document.addEventListener('visibilitychange', () => {

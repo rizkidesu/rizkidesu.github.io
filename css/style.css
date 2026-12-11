@@ -74,7 +74,7 @@ body.portal-locked {
   place-items: center;
   padding: 20px;
   background-color: rgba(17, 18, 20, 0.72);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .entry-portal.is-dismissed {
@@ -182,7 +182,7 @@ main {
 
 main,
 .footer {
-  transition: opacity 0.25s ease;
+  transition: opacity 0.55s ease;
 }
 
 main > section.section {
@@ -194,21 +194,21 @@ main > section.section.is-active {
 }
 
 @keyframes stationEnterNext {
-  from { opacity: 0; transform: translateY(18px) scale(0.99); }
+  from { opacity: 0; transform: translateY(26px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes stationEnterPrev {
-  from { opacity: 0; transform: translateY(-18px) scale(0.99); }
+  from { opacity: 0; transform: translateY(-26px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 main > section.section.is-active.enter-next {
-  animation: stationEnterNext 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stationEnterNext 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 main > section.section.is-active.enter-prev {
-  animation: stationEnterPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stationEnterPrev 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 .scroll-cue {
@@ -457,14 +457,14 @@ h1, h2, h3, h4 {
 
 /* Hero */
 .hero {
-  padding-top: 56px;
-  padding-bottom: 72px;
+  padding-top: 36px;
+  padding-bottom: 40px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 620px) 1fr;
-  min-height: min(76vh, 660px);
+  min-height: min(68vh, 580px);
   gap: 32px;
   align-items: center;
 }
