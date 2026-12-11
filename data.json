@@ -1,222 +1,222 @@
 [
-    {
-        "Abouts":
-        [
-            {
-                "nama": "Rizki Putra Utama Endriansyah",
-                "whatMe": "Odoo Programer",
-                "homeImg": "./img/pp4.jpg",
-                "aboutImg": "./img/about-img.png",
-                "Aboutme" : "Perkenalkan, nama saya Rizki Putra Utama Endriansyah. S1 Teknik informatika dari Universitas Kajuruhan malang. Selama kuliah, saya berhasil dapat pendanaan di bidang kemahasiswaan dan aktif berorganisasi dalam kampus. Sebelumnya, saya pernah magang sebagai game desaider dan IoT Depeloper. Saya sangat menyukai pekerjaan yang berhubungan dengan Teknologi Informasi dan perangkat keras dan memiliki kemampuan untuk dengan cepat belajar.",
-                "email" : "rizkiutama379@gmail.com",
-                "phone" : "+62 85850663731"
-            }
+  {
+    "Abouts": [
+      {
+        "nama": "Rizki Putra Utama Endriansyah",
+        "whatMe": "Odoo ERP & SIMRS Developer",
+        "homeImg": "./img/pp4.jpg",
+        "aboutImg": "./img/about-img.png",
+        "Aboutme": "Lulusan S1 Teknik Informatika dari Universitas PGRI Kanjuruhan Malang dengan pengalaman profesional dalam pengembangan sistem ERP berbasis Odoo dan Sistem Informasi Manajemen Rumah Sakit (SIMRS), termasuk integrasi bridging BPJS Kesehatan dan SATUSEHAT Kemenkes. Terbiasa membangun aplikasi web modern, solusi Internet of Things (IoT), serta cepat beradaptasi dengan teknologi baru.",
+        "email": "rizkiutama379@gmail.com",
+        "phone": "+62 85850663731"
+      }
+    ]
+  },
+  {
+    "skills": [
+      "Odoo ERP",
+      "Python",
+      "PostgreSQL",
+      "JavaScript",
+      "XML & QWeb",
+      "OWL",
+      "REST API (BPJS & SATUSEHAT)",
+      "Bootstrap",
+      "IoT (ESP8266)",
+      "Git & Docker",
+      "Desain Grafis",
+      "Perencanaan & Pengorganisasian"
+    ]
+  },
+  {
+    "social": [
+      {
+        "platform": "LinkedIn",
+        "link": "https://www.linkedin.com/in/rizki-desu-018858196",
+        "icon": "fab fa-linkedin"
+      },
+      {
+        "platform": "GitHub",
+        "link": "https://github.com/RizkiDesu",
+        "icon": "fab fa-github"
+      },
+      {
+        "platform": "Instagram",
+        "link": "https://www.instagram.com/sayap.kegelapan/",
+        "icon": "fab fa-instagram"
+      },
+      {
+        "platform": "Facebook",
+        "link": "https://www.facebook.com/profile.php?id=100078904287291",
+        "icon": "fab fa-facebook"
+      },
+      {
+        "platform": "YouTube",
+        "link": "https://www.youtube.com/channel/UC7sf34Z7pVKucV-E6r0_DPA",
+        "icon": "fab fa-youtube"
+      },
+      {
+        "platform": "Twitter",
+        "link": "https://twitter.com/rizki_desu",
+        "icon": "fab fa-twitter"
+      }
+    ]
+  },
+  {
+    "project": [
+      {
+        "namaproject": "Kwh Meter IoT",
+        "imglokasi": "./img/portfolio/KWHMETER.JPG",
+        "deskripsi": "Dibuat dalam rangka magang di PT. Inovasi Teknologi Desa. Aplikasi ini bertujuan untuk memantau daya listrik rumah tangga secara real-time menggunakan teknologi IoT berbasis website.",
+        "dibuatpada": "Juni 2021",
+        "teknologi": "HTML, CSS, JavaScript, PHP, MySQL, ESP8266",
+        "role": "Fullstack Developer",
+        "link": "https://github.com/RizkiDesu/kwh_meter"
+      },
+      {
+        "namaproject": "Deteksi Katarak",
+        "imglokasi": "./img/portfolio/deteksi_katarak.png",
+        "deskripsi": "Dibuat dalam rangka lomba Hackathon BPJS yang diselenggarakan oleh BPJS Kesehatan. Aplikasi ini mendeteksi indikasi katarak pada mata menggunakan teknologi computer vision berbasis website.",
+        "dibuatpada": "Agustus 2023",
+        "teknologi": "Python, Flask, HTML, CSS, JavaScript",
+        "role": "Fullstack Developer",
+        "link": "https://github.com/RizkiDesu/deteksi_katarak"
+      },
+      {
+        "namaproject": "Alien Anu Tech-GGJ",
+        "imglokasi": "./img/portfolio/anutechteam.jpg",
+        "deskripsi": "Dibuat dalam rangka Global Game Jam 2020. Game bertema petualangan alien yang berusaha kembali ke planet asalnya, dikembangkan dengan Unity Engine dan aset pixel art.",
+        "dibuatpada": "Januari 2020",
+        "teknologi": "Photoshop, Unity Engine, C#",
+        "role": "Pixel Artist",
+        "link": "https://v3.globalgamejam.org/2020/games/alien-anutech-2"
+      },
+      {
+        "namaproject": "Portfolio Website Vercel",
+        "imglokasi": "./img/portfolio/fortofolio_web.png",
+        "deskripsi": "Website portofolio pribadi yang dibangun menggunakan React.js, Next.js, dan Tailwind CSS serta di-deploy melalui Vercel.",
+        "dibuatpada": "Januari 2020",
+        "teknologi": "JSX, CSS, HTML, React.js, Tailwind CSS, Vercel",
+        "role": "Fullstack Developer",
+        "link": "https://github.com/RizkiDesu/Porthofolio_NextJs13"
+      },
+      {
+        "namaproject": "Modeling 3D",
+        "imglokasi": "./img/portfolio/3d.png",
+        "deskripsi": "Eksplorasi pemodelan 3D menggunakan Blender dengan tema arsitektur dan lingkungan bandara, mencakup tekstur, material, pencahayaan, dan rendering.",
+        "dibuatpada": "Agustus 2023",
+        "teknologi": "3D, Texture, Material, Lighting, Render, Blender",
+        "role": "3D Artist",
+        "link": "https://drive.google.com/drive/folders/13kei9IbM5ZcufDweomfdqf3NKG8-HAcC?usp=sharing"
+      },
+      {
+        "namaproject": "Design 2D",
+        "imglokasi": "./img/portfolio/2d.jpg",
+        "deskripsi": "Kumpulan karya desain grafis dan antarmuka 2D yang dibuat menggunakan Adobe Photoshop, CorelDRAW, dan Figma.",
+        "dibuatpada": "2020 - 2023",
+        "teknologi": "Photoshop, CorelDRAW, Figma",
+        "role": "2D Designer",
+        "link": "https://drive.google.com/drive/folders/16sjW4bRXyVu2brzJs73EZY2gkkkbGy0O?usp=sharing"
+      },
+      {
+        "namaproject": "Portfolio Website CSS, HTML & JS",
+        "imglokasi": "./img/portfolio/pp.png",
+        "deskripsi": "Website portofolio pribadi yang dibangun dengan HTML, CSS, dan JavaScript modern serta terhubung dengan data JSON dinamis.",
+        "dibuatpada": "2024",
+        "teknologi": "HTML, CSS, JavaScript",
+        "role": "Fullstack Developer",
+        "link": "https://github.com/RizkiDesu/rizkidesu.github.io"
+      }
+    ]
+  },
+  {
+    "educations": [
+      {
+        "instansi": "Universitas PGRI Kanjuruhan Malang",
+        "jurusan": "S1 Teknik Informatika",
+        "nilaiAkhir": "IPK: 3.56 / 4.00",
+        "tahun": "Mei 2019 - Sep 2023",
+        "deskripsi": "Menempuh pendidikan S1 Teknik Informatika di Universitas PGRI Kanjuruhan Malang. Selama kuliah aktif berorganisasi di tingkat himpunan maupun lembaga mahasiswa serta berhasil meraih pendanaan program kemahasiswaan nasional.",
+        "list": [
+          "Program Pembinaan Mahasiswa Wirausaha (P2MW) — Lolos Pendanaan (2022).",
+          "Program Inovasi Wirausaha Digital Mahasiswa (IWDM) — Lolos Pendanaan (2022).",
+          "Penelitian Bidang IoT: Rancang Bangun Sistem Aplikasi Monitoring Daya Listrik Rumah Berbasis Android.",
+          "Penelitian Bidang Computer Vision: Objek Human Tracking Menggunakan Algoritma Camshift."
         ]
-    },
-    {
-        "skills" : ["Python", "Javascripts", "Bootstrap", "IoT", "odoo","Perencanaan dan Pengorganisasian","DesainGrafis"]
-    },
-    {
-        "social":
-        [
-            {
-                "platform" : "linkedin",
-                "link" : "https://www.linkedin.com/in/rizki-desu-018858196",
-                "icon" : "fab fa-linkedin"
-            },
-            {
-                "platform" : "Github",
-                "link" : "https://github.com/RizkiDesu",
-                "icon" : "fab fa-github"
-            },
-            {
-                "platform" : "Instagram",
-                "link" : "https://www.instagram.com/sayap.kegelapan/",
-                "icon" : "fab fa-instagram"
-            },
-            {
-                "platform" : "Facebook",
-                "link" : "https://www.facebook.com/profile.php?id=100078904287291",
-                "icon" : "fab fa-facebook"
-            },
-            {
-                "platform" : "Youtube",
-                "link" : "https://www.youtube.com/channel/UC7sf34Z7pVKucV-E6r0_DPA",
-                "icon" : "fab fa-youtube"
-            },
-            {
-                "platform" : "Twitter",
-                "link" : "https://twitter.com/rizki_desu",
-                "icon" : "fab fa-twitter"
-            }
-            
+      }
+    ]
+  },
+  {
+    "experiences": [
+      {
+        "instansi": "PT Cendana Teknika Utama",
+        "posisi": "Odoo Programmer / ERP Developer",
+        "tahun": "Juni 2024 - Sekarang",
+        "deskripsi": "Mengembangkan dan mengimplementasikan sistem ERP berbasis Odoo yang berfokus pada Sistem Informasi Manajemen Rumah Sakit (SIMRS) sesuai kebutuhan operasional klien.",
+        "list": [
+          "Merancang dan mengembangkan modul kustom Sistem Informasi Manajemen Rumah Sakit (SIMRS) menggunakan Odoo (Python, XML, PostgreSQL, QWeb, dan OWL).",
+          "Mengimplementasikan integrasi bridging layanan kesehatan meliputi BPJS Kesehatan dan SATUSEHAT Kemenkes.",
+          "Melakukan instalasi, konfigurasi, dan implementasi sistem langsung di lingkungan rumah sakit klien.",
+          "Memberikan pelatihan penggunaan SIMRS serta pendampingan teknis bagi staf medis dan manajemen rumah sakit.",
+          "Menganalisis masukan dan kebutuhan bisnis klien untuk diterjemahkan menjadi fitur ERP yang terukur dan andal."
         ]
-    },
-    {
-        "project":
-        [
-            {
-                "namaproject": "Kwh Meter IoT",
-                "imglokasi": "./img/portfolio/KWHMETER.JPG",
-                "deskripsi": "Dibuat dalam rangka magang di PT. Inovasi Teknologi Desa. Aplikasi ini bertujuan untuk memonitoring daya listrik rumah tangga dengan menggunakan teknologi IoT berbasis website.",
-                "dibuatpada": "Juni 2021",
-                "teknologi": "HTML, CSS, JavaScript, PHP, MySQL, ESP8266",
-                "role" : "Fullstack Developer",
-                "link": "https://github.com/RizkiDesu/kwh_meter"
-            },
-            {
-                "namaproject": "Deteksi Katarak",
-                "imglokasi": "./img/portfolio/deteksi_katarak.png",
-                "deskripsi": "Dibuat dalam rangka lomba hackaton bpjs yang di selengarakan oleh bpjs kesehatan. Aplikasi ini bertujuan untuk mendeteksi katarak pada mata dengan menggunakan teknologi computer vision berbasis website.",
-                "dibuatpada": "Agustus 2023",
-                "teknologi": "Python, Flask, HTML, CSS, JS",
-                "role" : "Fullstack Developer",
-                "link": "https://github.com/RizkiDesu/deteksi_katarak"
-            },
-            {
-                "namaproject": "Alien Anu Tech-GGJ",
-                "imglokasi": "./img/portfolio/anutechteam.jpg",
-                "deskripsi": "Dibuat dalam rangka global game jam 2020. Game ini bertema tentang alien yang mencoba untuk kembali ke planet asalnya. Game ini dibuat dengan menggunakan unity engine dan pixel art.",
-                "dibuatpada": "January 2020",
-                "teknologi": "Photoshop, Unity Engine, C#",
-                "role" : "pixel artist",
-                "link": "https://v3.globalgamejam.org/2020/games/alien-anutech-2"
-            },
-            {
-                "namaproject": "Portfolio Website Vercel",
-                "imglokasi": "./img/portfolio/fortofolio_web.png",
-                "deskripsi": "dibuat dalam rangka belajar reactjs. Website ini bertujuan untuk menampilkan portofolio saya. Website ini dibuat dengan menggunakan reactjs dan tailwin.",
-                "dibuatpada": "January 2020",
-                "teknologi": "Jsx, css, html, reactjs, tailwin, vercel",
-                "role" : "Fullstack Developer",
-                "link": "https://github.com/RizkiDesu/Porthofolio_NextJs13"
-            },
-            {
-                "namaproject": "Modeling 3D",
-                "imglokasi": "./img/portfolio/3d.png",
-                "deskripsi": "Dibuat dalam rangka belajar blender. Model 3D ini bertema tentang nenuru sebuah bandara. Model ini dibuat dengan menggunakan blender.",
-                "dibuatpada": "Agustus 2023",
-                "teknologi": "3D, texture, material, lighting, render, blender",
-                "role" : "3D Artist",
-                "link": "https://drive.google.com/drive/folders/13kei9IbM5ZcufDweomfdqf3NKG8-HAcC?usp=sharing"
-            },
-            {
-                "namaproject": "Design 2D",
-                "imglokasi": "./img/portfolio/2d.jpg",
-                "deskripsi": "Desain ini dibuat dengan menggunakan perangkat lunak ternama photoshop, corel, figma dll.",
-                "dibuatpada": "2020 - 2023",
-                "teknologi": "Photoshop, coreldraw, figma",
-                "role" : "2D Desainer",
-                "link": "https://drive.google.com/drive/folders/16sjW4bRXyVu2brzJs73EZY2gkkkbGy0O?usp=sharing"
-            },
-            {
-                "namaproject": "Portfolio Website CSS, HTML & JS",
-                "imglokasi": "./img/portfolio/pp.png",
-                "deskripsi": "Website ini bertujuan untuk menampilkan portofolio saya. Website ini dibuat dengan menggunakan css, html, dan javascript.",
-                "dibuatpada": "2024",
-                "teknologi": "HTML, CSS, JS",
-                "role" : "Fullstack Developer",
-                "link": "https://github.com/RizkiDesu/rizkidesu.github.io"
-            }
+      },
+      {
+        "instansi": "SMAN Annur Bululawang",
+        "posisi": "Guru Honorer TIK",
+        "tahun": "Juli 2023 - Juli 2024",
+        "deskripsi": "Mengajar mata pelajaran Teknologi Informasi dan Komunikasi (TIK) serta menyusun materi pembelajaran yang interaktif dan mudah dipahami oleh siswa.",
+        "list": [
+          "Menyampaikan materi konsep dasar teknologi informasi, pemrograman, desain grafis, dan literasi digital.",
+          "Mengelola perangkat keras serta perangkat lunak laboratorium komputer dan memastikan ketersediaan fasilitas pendukung kelas.",
+          "Mendorong pemanfaatan platform pembelajaran digital dalam kegiatan belajar mengajar.",
+          "Memberikan dukungan teknis bagi siswa maupun tenaga pengajar terkait kendala perangkat dan aplikasi."
         ]
-    },
-    {
-        "educations":
-        [
-            {
-                "instansi": "Universitas PGRI Kajuruhan Malang",
-                "jurusan": "S1 Teknik Informatika",
-                "nilaiAkhir": "IPK : 3.56/4.0",
-                "tahun": "Mei 2019 - Sep 2023",
-                "deskripsi" : "Saya mengambil jurusan Teknik Informatika di Universitas PGRI Kajuruhan Malang. Selama kuliah, saya berhasil dapat pendanaan di bidang kemahasiswaan dan aktif berorganisasi dalam kampus.",
-                "list" : 
-                [
-                    "Program Pembinaan Mahasiswa Wirausaha (P2MW), Lolos Pendanaan, Tahun 2022.",
-                    "Program Inovasi Wirausaha Digital Mahasiswa (IWDM), Lolos Pendanaan, Tahun 2022",
-                    "Penelitian Bidang IoT Rancang Bangun Sistem Aplikasi Monitoring Daya Listrik Rumah Berbasis Android",
-                    "Penelitian Bidang Computer Vision Objek Human Tracking Menggunakan Algoritma Camshift"
-                ]
-            }
+      },
+      {
+        "instansi": "PT. Inovasi Teknologi Desa",
+        "posisi": "Magang IoT Developer",
+        "tahun": "Feb 2022 - Mei 2022",
+        "deskripsi": "Merancang dan membangun aplikasi pemantauan daya listrik rumah tangga berbasis web yang terintegrasi dengan perangkat keras IoT.",
+        "list": [
+          "Menganalisis kebutuhan sistem serta merancang arsitektur perangkat lunak dan perangkat keras IoT.",
+          "Mengembangkan firmware mikrokontroler dan antarmuka web pemantauan daya listrik.",
+          "Menyusun dokumentasi teknis sistem dan kode program secara terstruktur."
         ]
-    },
-    {
-        "eperiences":
-        [   {
-            "instansi": "Odoo Programer",
-            "posisi": "PT Cendana Teknika Utama",
-            "tahun": "Juni 2024 - Sekarang",
-            "deskripsi" : "Saya bekerja sebagai odoo programer di PT Cendana Teknika Utama Membangun system erp odoo atas permintaan clien perusahaaan",
-            "list" : 
-            [
-                "Membuat System Informasi Rumah Sakit",
-                "Menginplementasikan System Ke Rumah Sakit",
-                "Mengajari Bagaimana Penggunaan SIMRS",
-                "Menerima Masukan Dari Pihak Clien dan Mengeksekusi dengan Sebuah System"
-            ]
-        },
-            {
-                "instansi": "SMAN Annur Bululawang",
-                "posisi": "GURU Honorer TIK",
-                "tahun": "Juli 2023 - juli 2024",
-                "deskripsi" : "Saya bekerja sebagai guru TIK di SMAN Annur Bululawang. Selama bekerja, saya berhasil membuat materi pembelajaran yang menarik dan mudah dipahami oleh siswa.",
-                "list" : 
-                [
-                    "Memberikan pelajaran tentang konsep dasar teknologi informasi, pemrograman, desain grafis, atau topik TIK lainnya.",
-                    "Mengelola perangkat keras dan perangkat lunak komputer di kelas. Memastikan ketersediaan sumber daya pendukung, seperti proyektor koneksi internet dll.",
-                    "Mempromosikan penggunaan teknologi dalam proses pembelajaran, termasuk pemanfaatan platform pembelajaran digital.",
-                    "Memberikan dukungan teknis bagi siswa yang menghadapi masalah teknologi."
-                ]
-            },
-            {
-                "instansi": "PT. Inovasi Teknologi Desa",
-                "posisi": "Magang IoT Developer",
-                "tahun": "Feb 2022 - Mei 2022",
-                "deskripsi" : "Saya magang di PT. Inovasi Teknologi Desa sebagai IoT Developer. Selama magang, saya berhasil membuat aplikasi monitoring daya listrik rumah tangga dengan menggunakan teknologi IoT berbasis website.",
-                "list" : 
-                [
-                    "Menganalisis kebutuhan perangkat lunak atau aplikasi yang akan dikembangkan. Merancang struktur dan arsitektur sistem.",
-                    "Menulis kode program dengan menggunakan bahasa pemrograman.",
-                    "Membuat dokumentasi yang lengkap untuk kode program yang telah dibuat."
-                ]
-            },
-            {
-                "instansi": "LEDMA AL-FARABI Univ Univ. PGRI Kanjuruhan Malang",
-                "posisi": "Ketua Bidang 4",
-                "tahun": "Jan 2021 - Jan 2022",
-                "deskripsi" : "Pengalaman organisasi saya di LEDMA AL-FARABI Universitas PGRI Kanjuruhan Malang. Saya menjabat sebagai Ketua Bidang 4 (Medkominfo dan Humas).",
-                "list" : 
-                [
-                    "Mengevaluasi kinerja organisasi secara rutin. Mengidentifikasi area peningkatan dan mengimplementasikan perubahan yang diperlukan.",
-                    "Mengambil keputusan yang strategis untuk kebaikan organisasi dengan mempertimbangkan masukan dari anggota dan tim dan bertanggung jawab atas keberhasilan atau kegagalan keputusan yang diambil."
-                ]
-            },
-            {
-                "instansi": "Magesoft Studio",
-                "posisi": "Game Desain & Programmer",
-                "tahun": "Jun 2021 - Des 2021",
-                "deskripsi" : "Magangang di Magesoft Studio yang berlokasi di kota Malang. kami membuat game dengan menggunakan Unity Engine kerja remote.",
-                "list" : 
-                [
-                    "Menguji permainan untuk mengidentifikasi bug atau masalah teknis",
-                    "Membantu dalam merancang level atau konten permainan.",
-                    "Membantu dalam penulisan skenario, dialog, atau konten naratif permainan."
-                ]
-            },
-            {
-                "instansi": "HMPSTI Univ. PGRI Kanjuruhan Malang",
-                "posisi": "KETUA UMUM",
-                "tahun": "Jan 2021 - Jan 2022",
-                "deskripsi" : "Pengalaman organisasi saya di HMPSTI Universitas PGRI Kanjuruhan Malang. Saya menjabat sebagai Ketua Umum HMPSTI.",
-                "list" : 
-                [
-                    "Mengambil keputusan yang strategis untuk kebaikan organisasi dengan mempertimbangkan masukan dari anggota dan tim dan bertanggung jawab atas keberhasilan atau kegagalan keputusan yang diambil",
-                    "Merancang dan mengimplementasikan rencana strategis untuk mencapai tujuan organisasi.",
-                    "Menjaga komunikasi yang efektif antara anggota organisasi",
-                    "Mengidentifikasi area peningkatan dan mengimplementasikan perubahan yang diperlukan.",
-                    "Menjadi organisasi di forum publik. Memperjuangkan kepentingan organisasi."
-                ]
-            }
+      },
+      {
+        "instansi": "Magesoft Studio",
+        "posisi": "Magang Game Designer & Programmer",
+        "tahun": "Jun 2021 - Des 2021",
+        "deskripsi": "Terlibat dalam pengembangan game secara remote menggunakan Unity Engine bersama tim studio di Kota Malang.",
+        "list": [
+          "Melakukan pengujian permainan (QA testing) untuk mengidentifikasi bug dan kendala teknis.",
+          "Membantu perancangan level, mekanik gameplay, dan konten permainan.",
+          "Berpartisipasi dalam penyusunan skenario, dialog, dan narasi permainan."
         ]
-    }
+      },
+      {
+        "instansi": "LEDMA AL-FARABI Universitas PGRI Kanjuruhan Malang",
+        "posisi": "Ketua Bidang 4 (Medkominfo & Humas)",
+        "tahun": "Jan 2021 - Jan 2022",
+        "deskripsi": "Memimpin bidang Media Komunikasi, Informasi, dan Hubungan Masyarakat pada Lembaga Dakwah Mahasiswa (LEDMA) AL-FARABI.",
+        "list": [
+          "Mengevaluasi kinerja program kerja bidang media dan komunikasi secara berkala serta mengimplementasikan perbaikan proses.",
+          "Mengambil keputusan strategis bersama tim pengurus untuk mendukung publikasi dan citra organisasi."
+        ]
+      },
+      {
+        "instansi": "HMPSTI Universitas PGRI Kanjuruhan Malang",
+        "posisi": "Ketua Umum",
+        "tahun": "Jan 2021 - Jan 2022",
+        "deskripsi": "Memimpin Himpunan Mahasiswa Program Studi Teknik Informatika (HMPSTI) Universitas PGRI Kanjuruhan Malang.",
+        "list": [
+          "Merancang dan mengimplementasikan rencana strategis organisasi selama satu periode kepengurusan.",
+          "Mengambil keputusan strategis organisasi dengan mempertimbangkan aspirasi anggota dan jajaran pengurus.",
+          "Menjaga komunikasi serta koordinasi yang efektif antar divisi dan anggota himpunan.",
+          "Mewakili organisasi dalam forum eksternal kampus dan memperjuangkan kepentingan mahasiswa Teknik Informatika."
+        ]
+      }
+    ]
+  }
 ]
-  

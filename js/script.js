@@ -3,16 +3,45 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   initNav();
   initTabs();
+  initModalEvents();
   initContactForm();
-  initDownloadCv();
   fetchData();
 });
 
 let globalProjectsData = [];
 
-// Fetch data from data.json
+// Theme Toggle (Light / Dark)
+function initTheme() {
+  const toggleBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+
+  const syncIcon = (theme) => {
+    if (!themeIcon) return;
+    themeIcon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  };
+
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  syncIcon(currentTheme);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try {
+        localStorage.setItem('theme', nextTheme);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      syncIcon(nextTheme);
+    });
+  }
+}
+
+// Fetch portfolio data from data.json
 async function fetchData() {
   try {
     const response = await fetch('data.json');
@@ -27,30 +56,21 @@ async function fetchData() {
     displayEducations(data);
     displayExperiences(data);
 
-    // Save project data globally for filtering
     data.forEach(item => {
       if (item.project) {
         globalProjectsData = item.project;
       }
     });
 
+    const statProjects = document.getElementById('stat-projects');
+    if (statProjects && globalProjectsData.length > 0) {
+      statProjects.textContent = `${globalProjectsData.length}+`;
+    }
+
     displayProjects(globalProjectsData, 'all');
     initPortfolioFilters();
-
-    // Hide loader
-    setTimeout(() => {
-      const loader = document.getElementById('pageLoader');
-      if (loader) {
-        loader.classList.add('fade-out');
-      }
-    }, 400);
-
   } catch (error) {
     console.error('Error loading portfolio data:', error);
-    const loaderText = document.querySelector('.loader-text');
-    if (loaderText) {
-      loaderText.textContent = 'Failed to load data. Please refresh.';
-    }
   }
 }
 
@@ -60,7 +80,6 @@ function displayProfile(data) {
     if (item.Abouts && item.Abouts.length > 0) {
       const about = item.Abouts[0];
 
-      // Hero Elements
       const heroNama = document.getElementById('hero-nama');
       const heroWhatMe = document.getElementById('hero-whatMe');
       const heroImg = document.getElementById('hero-img');
@@ -69,33 +88,31 @@ function displayProfile(data) {
       if (heroWhatMe) heroWhatMe.textContent = about.whatMe;
       if (heroImg && about.homeImg) heroImg.src = about.homeImg;
 
-      // About Elements
       const pAbout = document.getElementById('P-about');
       const imgAbout = document.getElementById('IMG-about-img');
 
       if (pAbout) pAbout.textContent = about.Aboutme;
       if (imgAbout && about.aboutImg) imgAbout.src = about.aboutImg;
 
-      // Contact Info Card Elements
       const contactData = document.getElementById('contact-data');
       if (contactData) {
         contactData.innerHTML = `
           <div class="contact-card">
-            <div class="contact-card-icon">
-              <i class="fa-solid fa-envelope"></i>
+            <div class="contact-icon">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             </div>
-            <div class="contact-card-info">
-              <label>Email</label>
-              <p><a href="mailto:${about.email}">${about.email}</a></p>
+            <div class="contact-meta">
+              <span class="contact-label">Email</span>
+              <p class="contact-value"><a href="mailto:${about.email}">${about.email}</a></p>
             </div>
           </div>
           <div class="contact-card">
-            <div class="contact-card-icon">
-              <i class="fa-solid fa-phone"></i>
+            <div class="contact-icon">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
             </div>
-            <div class="contact-card-info">
-              <label>Telepon / WhatsApp</label>
-              <p><a href="tel:${about.phone.replace(/\s+/g, '')}">${about.phone}</a></p>
+            <div class="contact-meta">
+              <span class="contact-label">Telepon / WhatsApp</span>
+              <p class="contact-value"><a href="tel:${about.phone.replace(/\s+/g, '')}">${about.phone}</a></p>
             </div>
           </div>
         `;
@@ -110,13 +127,21 @@ function displaySkills(data) {
   if (!skillsContainer) return;
 
   const skillIcons = {
-    'python': 'fa-brands fa-python',
-    'javascripts': 'fa-brands fa-js',
-    'bootstrap': 'fa-brands fa-bootstrap',
-    'iot': 'fa-solid fa-microchip',
+    'odoo erp': 'fa-solid fa-gears',
     'odoo': 'fa-solid fa-gears',
-    'perencanaan dan pengorganisasian': 'fa-solid fa-diagram-project',
-    'desaingrafis': 'fa-solid fa-palette'
+    'python': 'fa-brands fa-python',
+    'postgresql': 'fa-solid fa-database',
+    'javascript': 'fa-brands fa-js',
+    'javascripts': 'fa-brands fa-js',
+    'xml & qweb': 'fa-solid fa-code',
+    'owl': 'fa-solid fa-cubes',
+    'rest api (bpjs & satusehat)': 'fa-solid fa-plug',
+    'bootstrap': 'fa-brands fa-bootstrap',
+    'iot (esp8266)': 'fa-solid fa-microchip',
+    'iot': 'fa-solid fa-microchip',
+    'git & docker': 'fa-brands fa-docker',
+    'desain grafis': 'fa-solid fa-palette',
+    'perencanaan & pengorganisasian': 'fa-solid fa-diagram-project'
   };
 
   let html = '';
@@ -127,7 +152,7 @@ function displaySkills(data) {
         const iconClass = skillIcons[key] || 'fa-solid fa-check-circle';
         html += `
           <div class="skill-badge">
-            <i class="${iconClass}" style="color: var(--accent-cyan);"></i>
+            <i class="${iconClass}" aria-hidden="true"></i>
             <span>${skill}</span>
           </div>
         `;
@@ -139,24 +164,24 @@ function displaySkills(data) {
 
 // Display Social Media Links
 function displaySocialMedia(data) {
-  const socialContainerHero = document.getElementById('sociallinks');
-  const socialContainerContact = document.getElementById('contact-sociallinks');
+  const socialHero = document.getElementById('sociallinks');
+  const socialContact = document.getElementById('contact-sociallinks');
   let html = '';
 
   data.forEach(item => {
     if (item.social) {
       item.social.forEach(social => {
         html += `
-          <a href="${social.link}" target="_blank" rel="noopener noreferrer" class="social-icon" title="${social.platform}">
-            <i class="${social.icon}"></i>
+          <a href="${social.link}" target="_blank" rel="noopener noreferrer" class="social-icon" title="${social.platform}" aria-label="${social.platform}">
+            <i class="${social.icon}" aria-hidden="true"></i>
           </a>
         `;
       });
     }
   });
 
-  if (socialContainerHero) socialContainerHero.innerHTML = html;
-  if (socialContainerContact) socialContainerContact.innerHTML = html;
+  if (socialHero) socialHero.innerHTML = html;
+  if (socialContact) socialContact.innerHTML = html;
 }
 
 // Display Educations Timeline
@@ -181,9 +206,11 @@ function displayEducations(data) {
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-card">
-              <span class="timeline-date">${edu.tahun}</span>
+              <div class="timeline-top">
+                <span class="timeline-date">${edu.tahun}</span>
+              </div>
               <h3 class="timeline-title">${edu.jurusan}</h3>
-              <div class="timeline-company">${edu.instansi} • <span style="color: var(--accent-emerald); font-weight: 700;">${edu.nilaiAkhir}</span></div>
+              <div class="timeline-company">${edu.instansi} &bull; <span class="timeline-gpa">${edu.nilaiAkhir}</span></div>
               <p class="timeline-desc">${edu.deskripsi}</p>
               ${listHtml}
             </div>
@@ -202,8 +229,10 @@ function displayExperiences(data) {
 
   let html = '';
   data.forEach(item => {
-    if (item.eperiences) {
-      item.eperiences.forEach(exp => {
+    const expList = item.experiences || item.eperiences;
+    if (expList) {
+      expList.forEach(exp => {
+        const isCurrent = (exp.tahun || '').toLowerCase().includes('sekarang');
         let listHtml = '';
         if (exp.list && exp.list.length > 0) {
           listHtml = '<ul class="timeline-bullets">';
@@ -214,10 +243,13 @@ function displayExperiences(data) {
         }
 
         html += `
-          <div class="timeline-item">
+          <div class="timeline-item ${isCurrent ? 'is-current' : ''}">
             <div class="timeline-dot"></div>
             <div class="timeline-card">
-              <span class="timeline-date">${exp.tahun}</span>
+              <div class="timeline-top">
+                <span class="timeline-date">${exp.tahun}</span>
+                ${isCurrent ? '<span class="current-badge">Saat Ini</span>' : ''}
+              </div>
               <h3 class="timeline-title">${exp.posisi}</h3>
               <div class="timeline-company">${exp.instansi}</div>
               <p class="timeline-desc">${exp.deskripsi}</p>
@@ -236,15 +268,20 @@ function displayProjects(projects, filterCategory = 'all') {
   const container = document.getElementById('dataContainer');
   if (!container) return;
 
+  const badgeLabels = {
+    web: 'WEB',
+    iot: 'IoT & AI',
+    design: 'DESAIN'
+  };
+
   let html = '';
 
   projects.forEach((proj, index) => {
-    // Categorize
     const techLower = proj.teknologi.toLowerCase();
     const titleLower = proj.namaproject.toLowerCase();
 
     let category = 'web';
-    if (techLower.includes('esp') || techLower.includes('iot') || titleLower.includes('kwh') || titleLower.includes('iot')) {
+    if (techLower.includes('esp') || techLower.includes('iot') || techLower.includes('flask') || titleLower.includes('kwh') || titleLower.includes('katarak')) {
       category = 'iot';
     } else if (techLower.includes('blender') || techLower.includes('photoshop') || techLower.includes('figma') || titleLower.includes('3d') || titleLower.includes('2d') || titleLower.includes('alien')) {
       category = 'design';
@@ -254,15 +291,14 @@ function displayProjects(projects, filterCategory = 'all') {
       return;
     }
 
-    // Split tech tags
     const techArray = proj.teknologi.split(',').slice(0, 3);
     const techTagsHtml = techArray.map(t => `<span class="mini-tag">${t.trim()}</span>`).join('');
 
     html += `
-      <div class="portfolio-card" data-category="${category}">
+      <article class="portfolio-card" data-category="${category}">
         <div class="portfolio-thumb">
-          <img src="${proj.imglokasi}" alt="${proj.namaproject}">
-          <span class="portfolio-badge">${category.toUpperCase()}</span>
+          <img src="${proj.imglokasi}" alt="${proj.namaproject}" loading="lazy">
+          <span class="portfolio-badge">${badgeLabels[category]}</span>
         </div>
         <div class="portfolio-body">
           <h3 class="portfolio-title">${proj.namaproject}</h3>
@@ -271,22 +307,21 @@ function displayProjects(projects, filterCategory = 'all') {
             <div class="portfolio-tech-tags">
               ${techTagsHtml}
             </div>
-            <button type="button" class="btn btn-glass btn-sm view-project-btn" data-index="${index}">
-              Detail <i class="fa-solid fa-arrow-right"></i>
+            <button type="button" class="btn btn-secondary btn-sm view-project-btn" data-index="${index}">
+              Detail <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
-      </div>
+      </article>
     `;
   });
 
   if (html === '') {
-    html = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Tidak ada project dalam kategori ini.</div>`;
+    html = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Tidak ada proyek dalam kategori ini.</div>`;
   }
 
   container.innerHTML = html;
 
-  // Bind click event for detail modals
   document.querySelectorAll('.view-project-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const idx = e.currentTarget.getAttribute('data-index');
@@ -303,9 +338,9 @@ function initPortfolioFilters() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       filterBtns.forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
+      e.currentTarget.classList.add('active');
 
-      const filterValue = e.target.getAttribute('data-filter');
+      const filterValue = e.currentTarget.getAttribute('data-filter');
       displayProjects(globalProjectsData, filterValue);
     });
   });
@@ -318,17 +353,25 @@ function openProjectModal(project) {
   const modalTitle = document.getElementById('modalTitle');
   const modalDate = document.getElementById('modalDate');
   const modalRole = document.getElementById('modalRole');
-  const modalTech = document.getElementById('modalTech');
+  const modalTechChips = document.getElementById('modalTechChips');
   const modalDesc = document.getElementById('modalDesc');
   const modalLink = document.getElementById('modalLink');
 
   if (!modal) return;
 
-  if (modalImg) modalImg.src = project.imglokasi;
+  if (modalImg) {
+    modalImg.src = project.imglokasi;
+    modalImg.alt = project.namaproject;
+  }
   if (modalTitle) modalTitle.textContent = project.namaproject;
   if (modalDate) modalDate.textContent = project.dibuatpada;
   if (modalRole) modalRole.textContent = project.role;
-  if (modalTech) modalTech.textContent = project.teknologi;
+  if (modalTechChips) {
+    modalTechChips.innerHTML = project.teknologi
+      .split(',')
+      .map(t => `<span class="mini-tag">${t.trim()}</span>`)
+      .join('');
+  }
   if (modalDesc) modalDesc.textContent = project.deskripsi;
   if (modalLink) modalLink.href = project.link;
 
@@ -339,15 +382,14 @@ function openProjectModal(project) {
 
 function closeProjectModal() {
   const modal = document.getElementById('portfolioModal');
-  if (modal) {
+  if (modal && modal.classList.contains('active')) {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('hide-scrolling');
   }
 }
 
-// Initialize Modal Close Buttons & Events
-document.addEventListener('DOMContentLoaded', () => {
+function initModalEvents() {
   const closeBtn = document.getElementById('modalCloseBtn');
   const modalOverlay = document.getElementById('portfolioModal');
 
@@ -368,19 +410,23 @@ document.addEventListener('DOMContentLoaded', () => {
       closeProjectModal();
     }
   });
-});
+}
 
 // Initialize Tab Switcher (Experience vs Education)
 function initTabs() {
   const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
+  const tabPanels = document.querySelectorAll('.tab-panel');
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabContents.forEach(c => c.classList.remove('active'));
+      tabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      tabPanels.forEach(c => c.classList.remove('active'));
 
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       const targetTabId = btn.getAttribute('data-tab');
       const targetContent = document.getElementById(targetTabId);
       if (targetContent) {
@@ -398,17 +444,19 @@ function initNav() {
 
   if (navToggler && navLinks) {
     navToggler.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
+      const isOpen = navLinks.classList.toggle('active');
+      navToggler.setAttribute('aria-expanded', String(isOpen));
       const icon = navToggler.querySelector('i');
       if (icon) {
-        icon.classList.toggle('fa-bars');
-        icon.classList.toggle('fa-xmark');
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
       }
     });
 
     links.forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
+        navToggler.setAttribute('aria-expanded', 'false');
         const icon = navToggler.querySelector('i');
         if (icon) {
           icon.classList.add('fa-bars');
@@ -418,7 +466,6 @@ function initNav() {
     });
   }
 
-  // Active section scroll spy
   window.addEventListener('scroll', () => {
     let current = '';
     const sections = document.querySelectorAll('section');
@@ -447,28 +494,18 @@ function initContactForm() {
       const submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim...';
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span>Mengirim...</span>';
 
         setTimeout(() => {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Pesan Terkirim!';
+          submitBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> <span>Pesan Terkirim!</span>';
           form.reset();
 
           setTimeout(() => {
-            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesan';
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Kirim Pesan</span>';
           }, 3000);
-        }, 1200);
+        }, 800);
       }
-    });
-  }
-}
-
-// Download CV via Browser Print Rendering
-function initDownloadCv() {
-  const downloadCvBtn = document.getElementById('downloadCvBtn');
-  if (downloadCvBtn) {
-    downloadCvBtn.addEventListener('click', () => {
-      window.print();
     });
   }
 }
