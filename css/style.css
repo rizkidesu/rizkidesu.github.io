@@ -187,6 +187,31 @@ main > section.section.is-active {
   display: block;
 }
 
+@keyframes stationEnterNext {
+  from { opacity: 0; transform: translateY(18px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes stationEnterPrev {
+  from { opacity: 0; transform: translateY(-18px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+main > section.section.is-active.enter-next {
+  animation: stationEnterNext 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main > section.section.is-active.enter-prev {
+  animation: stationEnterPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-cue {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 20px;
+}
+
 body.ui-hidden main,
 body.ui-hidden .footer {
   opacity: 0;
@@ -1304,6 +1329,7 @@ textarea.form-control {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

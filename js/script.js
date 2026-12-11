@@ -519,6 +519,12 @@ function initStations() {
   const hudLinks = Array.from(document.querySelectorAll('.depth-hud-link'));
   const toggleUiBtn = document.getElementById('toggleUiBtn');
 
+  let currentIdx = 0;
+  let isTransitioning = false;
+  let wheelAccum = 0;
+  let lastWheelTs = 0;
+  let touchStartY = 0;
+
   const syncUiToggleBtn = (hidden) => {
     if (!toggleUiBtn) return;
     toggleUiBtn.setAttribute('aria-pressed', String(hidden));
@@ -528,19 +534,93 @@ function initStations() {
     if (label) label.textContent = hidden ? 'Tampilkan CV' : 'Lihat 3D';
   };
 
-  const activateStation = (sectionId) => {
+  const activateStation = (sectionId, options = {}) => {
     const idx = stationOrder.indexOf(sectionId);
     if (idx === -1) return;
 
-    sections.forEach(sec => sec.classList.toggle('is-active', sec.id === sectionId));
+    const direction = idx >= currentIdx ? 1 : -1;
+    currentIdx = idx;
+
+    sections.forEach(sec => {
+      sec.classList.remove('is-active', 'enter-next', 'enter-prev');
+      if (sec.id === sectionId) {
+        sec.classList.add('is-active', direction >= 0 ? 'enter-next' : 'enter-prev');
+      }
+    });
+
     navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`));
     hudLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`));
 
-    document.body.classList.remove('ui-hidden');
-    syncUiToggleBtn(false);
+    if (!options.keepUiState) {
+      document.body.classList.remove('ui-hidden');
+      syncUiToggleBtn(false);
+    }
+
     window.scrollTo({ top: 0, behavior: 'instant' });
     window.dispatchEvent(new CustomEvent('rizki:station', { detail: { index: idx, id: sectionId } }));
+
+    isTransitioning = true;
+    setTimeout(() => {
+      isTransitioning = false;
+      wheelAccum = 0;
+    }, 650);
   };
+
+  const stepStation = (delta) => {
+    const nextIdx = currentIdx + delta;
+    if (nextIdx < 0 || nextIdx >= stationOrder.length) return;
+    activateStation(stationOrder[nextIdx], { keepUiState: document.body.classList.contains('ui-hidden') });
+  };
+
+  window.addEventListener('wheel', (e) => {
+    const modal = document.getElementById('portfolioModal');
+    if (document.body.classList.contains('portal-locked') || (modal && modal.classList.contains('active')) || isTransitioning) {
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastWheelTs > 250) {
+      wheelAccum = 0;
+    }
+    lastWheelTs = now;
+    wheelAccum += e.deltaY;
+
+    const uiHidden = document.body.classList.contains('ui-hidden');
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    const atTop = window.scrollY <= 4;
+
+    if (wheelAccum >= 60 && (uiHidden || atBottom)) {
+      wheelAccum = 0;
+      stepStation(1);
+    } else if (wheelAccum <= -60 && (uiHidden || atTop)) {
+      wheelAccum = 0;
+      stepStation(-1);
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    const modal = document.getElementById('portfolioModal');
+    if (document.body.classList.contains('portal-locked') || (modal && modal.classList.contains('active')) || isTransitioning) {
+      return;
+    }
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    const uiHidden = document.body.classList.contains('ui-hidden');
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    const atTop = window.scrollY <= 4;
+
+    if (dy > 55 && (uiHidden || atBottom)) {
+      stepStation(1);
+    } else if (dy < -55 && (uiHidden || atTop)) {
+      stepStation(-1);
+    }
+  }, { passive: true });
 
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');

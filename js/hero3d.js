@@ -231,17 +231,24 @@ async function initHero3D() {
   let pointerX = 0;
   let pointerY = 0;
   let idleTime = 0;
-  let lastFrameTime = 0;
+  let lastFrameTime = performance.now();
   let rafId = null;
 
-  function applyCameraAndWorld() {
+  function applyCameraAndWorld(dt = 0.016) {
     if (hasEntered && entryProgress < 1) {
-      entryProgress = Math.min(1, entryProgress + 0.04);
+      entryProgress = Math.min(1, entryProgress + dt * 1.15);
     }
     const easedEntry = 1 - Math.pow(1 - entryProgress, 3);
     const baseZ = lerp(11.5, 5.4, easedEntry);
     const flightZ = baseZ - flightProgress * 48;
     const flightX = Math.sin(flightProgress * Math.PI * 2) * 0.55 * easedEntry;
+
+    const speed = Math.abs(targetStationProgress - flightProgress);
+    const targetFov = 48 + Math.min(14, speed * 38);
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov = lerp(camera.fov, targetFov, 0.14);
+      camera.updateProjectionMatrix();
+    }
 
     camera.position.set(flightX, 0.1 + Math.sin(idleTime * 0.6) * 0.06, flightZ);
     camera.lookAt(
@@ -274,12 +281,13 @@ async function initHero3D() {
       return;
     }
     rafId = requestAnimationFrame(tick);
-    if (now - lastFrameTime < 28) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
 
-    flightProgress = lerp(flightProgress, targetStationProgress, 0.055);
-    idleTime += 0.016;
-    applyCameraAndWorld();
+    const smoothFactor = 1 - Math.exp(-4.8 * dt);
+    flightProgress = lerp(flightProgress, targetStationProgress, smoothFactor);
+    idleTime += dt;
+    applyCameraAndWorld(dt);
     renderer.render(scene, camera);
   }
 
@@ -305,6 +313,7 @@ async function initHero3D() {
 
   function startLoop() {
     if (!isPaused && !document.hidden && rafId === null) {
+      lastFrameTime = performance.now();
       rafId = requestAnimationFrame(tick);
     }
   }
