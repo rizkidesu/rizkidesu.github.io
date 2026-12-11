@@ -59,8 +59,103 @@ body {
   min-height: 100vh;
 }
 
-body.hide-scrolling {
+body.hide-scrolling,
+body.portal-locked {
   overflow: hidden;
+}
+
+.entry-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: rgba(17, 18, 20, 0.72);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.entry-portal.is-dismissed {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.entry-portal[hidden] {
+  display: none;
+}
+
+.entry-portal-card {
+  max-width: 500px;
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.65);
+}
+
+.portal-kicker {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent-secondary);
+  margin-bottom: 10px;
+}
+
+.portal-title {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.portal-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.depth-hud {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.depth-hud-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-glass);
+  border: 1px solid var(--border-subtle);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.depth-hud-link span {
+  color: var(--accent-secondary);
+}
+
+.depth-hud-link.active {
+  color: var(--text-primary);
+  border-color: var(--accent);
 }
 
 .scene-3d-canvas {
@@ -1039,6 +1134,12 @@ textarea.form-control {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--accent-text);
+}
+
+@media (max-width: 1180px) {
+  .depth-hud {
+    display: none;
+  }
 }
 
 /* Tablet breakpoint (640px - 960px) */

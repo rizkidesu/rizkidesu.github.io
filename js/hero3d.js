@@ -55,8 +55,24 @@ function buildStudioEnvironment(THREE, renderer) {
 async function initHero3D() {
   const canvas = document.getElementById('hero3dCanvas');
   const toggleBtn = document.getElementById('toggle3dBtn');
-  if (!canvas) return;
+  const hudLinks = Array.from(document.querySelectorAll('.depth-hud-link'));
+  let hasEntered = !document.body.classList.contains('portal-locked');
+  let entryProgress = hasEntered ? 1 : 0;
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    hasEntered = true;
+    entryProgress = 1;
+  }
+
+  window.addEventListener('rizki:enter3d', (e) => {
+    hasEntered = true;
+    if (e.detail && e.detail.instant) {
+      entryProgress = 1;
+    }
+  });
+
+  if (!canvas) return;
   const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
   if (!gl) {
     hideToggle(toggleBtn);
@@ -76,150 +92,135 @@ async function initHero3D() {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x111214, 0.085);
+  scene.fog = new THREE.FogExp2(0x111214, 0.048);
   scene.environment = buildStudioEnvironment(THREE, renderer);
 
-  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 50);
-  camera.position.set(0, 0, 6.4);
+  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 85);
+  camera.position.set(0, 0.1, reducedMotion ? 5.4 : 11.5);
 
-  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.55);
+  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.6);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.6);
-  keyLight.position.set(4, 6, 5);
+  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.5);
+  keyLight.position.set(5, 8, 6);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xBD4244, 4.5, 16);
-  rimLight.position.set(-4, 2, 3);
-  scene.add(rimLight);
+  const camLight = new THREE.PointLight(0xBD4244, 3.5, 22);
+  scene.add(camLight);
 
-  const fillLight = new THREE.PointLight(0x42BDBA, 3.8, 16);
-  fillLight.position.set(4, -2, 4);
+  const fillLight = new THREE.PointLight(0x42BDBA, 3.0, 24);
+  fillLight.position.set(4, 2, -12);
   scene.add(fillLight);
 
-  const root = new THREE.Group();
-  scene.add(root);
+  // Materials (#BD4244 Tetradic)
+  const matCrimson = new THREE.MeshStandardMaterial({ color: 0xBD4244, metalness: 0.45, roughness: 0.2, envMapIntensity: 1.25 });
+  const matTeal = new THREE.MeshStandardMaterial({ color: 0x42BDBA, metalness: 0.68, roughness: 0.22, envMapIntensity: 1.25 });
+  const matOlive = new THREE.MeshStandardMaterial({ color: 0x7EBD42, metalness: 0.5, roughness: 0.2, envMapIntensity: 1.25 });
+  const matViolet = new THREE.MeshStandardMaterial({ color: 0x8142BD, metalness: 0.52, roughness: 0.24, envMapIntensity: 1.25 });
+  const railMat = new THREE.LineBasicMaterial({ color: 0x525866, transparent: true, opacity: 0.35 });
 
-  // Main PBR centerpiece (#BD4244 studio sculpture)
-  const knotGeo = new THREE.TorusKnotGeometry(
-    1.12,
-    0.34,
-    isMobile ? 64 : 96,
-    isMobile ? 14 : 18,
-    2,
-    3
-  );
-  const knotMat = new THREE.MeshStandardMaterial({
-    color: 0xBD4244,
-    metalness: 0.42,
-    roughness: 0.18,
-    envMapIntensity: 1.25
-  });
-  const mainMesh = new THREE.Mesh(knotGeo, knotMat);
-  root.add(mainMesh);
+  // Longitudinal guiding corridor rails (z = 8 to z = -56)
+  const railGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-2.6, -2.0, 8), new THREE.Vector3(-2.6, -2.0, -56),
+    new THREE.Vector3(2.6, -2.0, 8), new THREE.Vector3(2.6, -2.0, -56)
+  ]);
+  scene.add(new THREE.LineSegments(railGeo, railMat));
 
-  // Tetradic satellite 1: Teal orbital ring (#42BDBA)
-  const ringMat = new THREE.MeshStandardMaterial({
-    color: 0x42BDBA,
-    metalness: 0.72,
-    roughness: 0.2,
-    envMapIntensity: 1.25
-  });
-  const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.032, 12, 72), ringMat);
-  ringMesh.rotation.x = Math.PI * 0.36;
-  ringMesh.rotation.y = Math.PI * 0.18;
-  root.add(ringMesh);
+  // Station 1 (z = 0): Portal Gateway & Hero Sculpture
+  const st1 = new THREE.Group();
+  st1.position.set(0, 0, 0);
+  const portalOuter = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.045, 12, 72), matCrimson);
+  const portalInner = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.03, 12, 72), matTeal);
+  const heroCore = new THREE.Mesh(new THREE.TorusKnotGeometry(0.75, 0.22, isMobile ? 56 : 84, 14, 2, 3), matCrimson);
+  heroCore.position.set(window.innerWidth > 960 ? 1.85 : 0.75, 0.1, -0.5);
+  st1.add(portalOuter, portalInner, heroCore);
+  scene.add(st1);
 
-  // Tetradic satellite 2: Olive crystal (#7EBD42)
-  const crystalMat = new THREE.MeshStandardMaterial({
-    color: 0x7EBD42,
-    metalness: 0.48,
-    roughness: 0.18,
-    envMapIntensity: 1.25
-  });
-  const crystalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), crystalMat);
-  root.add(crystalMesh);
+  // Station 2 (z = -12): Orbiting Modular Cluster (About & Skills)
+  const st2 = new THREE.Group();
+  st2.position.set(0, 0, -12);
+  const moduleMats = [matCrimson, matTeal, matOlive, matViolet];
+  const moduleGeo = new THREE.BoxGeometry(0.55, 0.55, 0.55);
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const box = new THREE.Mesh(moduleGeo, moduleMats[i % 4]);
+    box.position.set(Math.cos(angle) * 3.1, Math.sin(angle) * 2.1, (i % 2 === 0 ? 1.2 : -1.2));
+    st2.add(box);
+  }
+  scene.add(st2);
 
-  // Tetradic satellite 3: Violet satin sphere (#8142BD)
-  const sphereMat = new THREE.MeshStandardMaterial({
-    color: 0x8142BD,
-    metalness: 0.52,
-    roughness: 0.22,
-    envMapIntensity: 1.25
-  });
-  const sphereMesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), sphereMat);
-  root.add(sphereMesh);
+  // Station 3 (z = -24): Architectural Data Corridor Frames (Experience & SIMRS)
+  const st3 = new THREE.Group();
+  st3.position.set(0, 0, -24);
+  const frameEdgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(6.8, 4.2, 0.14));
+  const frameLineCrimson = new THREE.LineBasicMaterial({ color: 0xBD4244, transparent: true, opacity: 0.7 });
+  const frameLineTeal = new THREE.LineBasicMaterial({ color: 0x42BDBA, transparent: true, opacity: 0.65 });
+  for (let i = 0; i < 5; i++) {
+    const frame = new THREE.LineSegments(frameEdgeGeo, i % 2 === 0 ? frameLineTeal : frameLineCrimson);
+    frame.position.z = 4 - i * 2;
+    frame.rotation.z = (i - 2) * 0.06;
+    st3.add(frame);
+  }
+  scene.add(st3);
 
-  // Atmospheric depth particles
-  const particleCount = isMobile ? 50 : 120;
+  // Station 4 (z = -36): Floating Monolith Gallery (Portfolio)
+  const st4 = new THREE.Group();
+  st4.position.set(0, 0, -36);
+  const crystalGeo = new THREE.OctahedronGeometry(0.65, 0);
+  const monolithGeo = new THREE.BoxGeometry(0.7, 2.4, 0.35);
+  const leftCrystal = new THREE.Mesh(crystalGeo, matOlive);
+  leftCrystal.position.set(-3.1, 0.5, 1.5);
+  const rightCrystal = new THREE.Mesh(crystalGeo, matViolet);
+  rightCrystal.position.set(3.1, -0.3, -1.2);
+  const leftMono = new THREE.Mesh(monolithGeo, matTeal);
+  leftMono.position.set(-3.4, -0.4, -2.0);
+  const rightMono = new THREE.Mesh(monolithGeo, matCrimson);
+  rightMono.position.set(3.4, 0.4, 1.8);
+  st4.add(leftCrystal, rightCrystal, leftMono, rightMono);
+  scene.add(st4);
+
+  // Station 5 (z = -48): Open Geodesic Horizon Dome (Contact)
+  const st5 = new THREE.Group();
+  st5.position.set(0, 0, -48);
+  const domeGeo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(3.4, 1));
+  const dome = new THREE.LineSegments(domeGeo, frameLineCrimson);
+  const horizonRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.035, 12, 72), matTeal);
+  horizonRing.rotation.x = Math.PI * 0.42;
+  st5.add(dome, horizonRing);
+  scene.add(st5);
+
+  // Starfield / depth particles along the full corridor
+  const particleCount = isMobile ? 70 : 160;
   const pPos = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     const t = i * 1.6180339;
-    pPos[i * 3] = Math.sin(t * 3.1) * 6.5;
-    pPos[i * 3 + 1] = Math.cos(t * 2.3) * 4.2;
-    pPos[i * 3 + 2] = -6 + (i / particleCount) * 8;
+    pPos[i * 3] = Math.sin(t * 3.7) * 7.5;
+    pPos[i * 3 + 1] = Math.cos(t * 2.9) * 5.0;
+    pPos[i * 3 + 2] = 8 - (i / particleCount) * 68;
   }
   const particleGeo = new THREE.BufferGeometry();
   particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  const particleMat = new THREE.PointsMaterial({ color: 0xB4B7C0, size: 0.045, transparent: true, opacity: 0.38 });
-  const particles = new THREE.Points(particleGeo, particleMat);
-  scene.add(particles);
-
-  const desktopKeyframes = [
-    { t: 0.00, x: 2.00, y: 0.05, z: 0.20, s: 1.05, rx: 0.2, ry: 0.3, rz: 0.0 },
-    { t: 0.25, x: -2.05, y: -0.15, z: -0.70, s: 0.95, rx: 0.9, ry: 1.8, rz: 0.3 },
-    { t: 0.50, x: 2.15, y: 0.15, z: -1.60, s: 0.82, rx: 1.6, ry: 3.2, rz: 0.1 },
-    { t: 0.75, x: 0.00, y: -0.20, z: -2.30, s: 0.78, rx: 2.2, ry: 4.7, rz: -0.2 },
-    { t: 1.00, x: 1.65, y: 0.05, z: -0.40, s: 0.96, rx: 2.8, ry: 6.0, rz: 0.0 }
-  ];
-
-  function sampleKeyframes(progress) {
-    if (window.innerWidth <= 960) {
-      return {
-        x: 0.55,
-        y: 0.15 - progress * 0.25,
-        z: -1.8,
-        s: 0.72,
-        rx: 0.2 + progress * 2.2,
-        ry: 0.3 + progress * 4.2,
-        rz: progress * 0.25
-      };
-    }
-    const p = Math.max(0, Math.min(1, progress));
-    for (let i = 0; i < desktopKeyframes.length - 1; i++) {
-      const a = desktopKeyframes[i];
-      const b = desktopKeyframes[i + 1];
-      if (p >= a.t && p <= b.t) {
-        const localT = (p - a.t) / (b.t - a.t);
-        const smooth = localT * localT * (3 - 2 * localT);
-        return {
-          x: lerp(a.x, b.x, smooth),
-          y: lerp(a.y, b.y, smooth),
-          z: lerp(a.z, b.z, smooth),
-          s: lerp(a.s, b.s, smooth),
-          rx: lerp(a.rx, b.rx, smooth),
-          ry: lerp(a.ry, b.ry, smooth),
-          rz: lerp(a.rz, b.rz, smooth)
-        };
-      }
-    }
-    return desktopKeyframes[desktopKeyframes.length - 1];
-  }
+  const particleMat = new THREE.PointsMaterial({ color: 0xB4B7C0, size: 0.06, transparent: true, opacity: 0.45 });
+  scene.add(new THREE.Points(particleGeo, particleMat));
 
   function syncTheme() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (isLight) {
       scene.fog.color.setHex(0xF7F7F8);
       particleMat.color.setHex(0x4B505C);
-      particleMat.opacity = 0.26;
-      ambientLight.intensity = 0.85;
-      ringMat.color.setHex(0x1B7573);
+      particleMat.opacity = 0.28;
+      ambientLight.intensity = 0.9;
+      matTeal.color.setHex(0x1B7573);
+      railMat.color.setHex(0x8E95A4);
+      frameLineTeal.color.setHex(0x1B7573);
     } else {
       scene.fog.color.setHex(0x111214);
       particleMat.color.setHex(0xB4B7C0);
-      particleMat.opacity = 0.38;
-      ambientLight.intensity = 0.55;
-      ringMat.color.setHex(0x42BDBA);
+      particleMat.opacity = 0.45;
+      ambientLight.intensity = 0.6;
+      matTeal.color.setHex(0x42BDBA);
+      railMat.color.setHex(0x525866);
+      frameLineTeal.color.setHex(0x42BDBA);
     }
     renderer.render(scene, camera);
   }
@@ -229,7 +230,14 @@ async function initHero3D() {
     return Math.max(0, Math.min(1, window.scrollY / maxScroll));
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function syncHud(progress) {
+    if (hudLinks.length === 0) return;
+    const activeIdx = Math.min(4, Math.max(0, Math.round(progress * 4)));
+    hudLinks.forEach((link, idx) => {
+      link.classList.toggle('active', idx === activeIdx);
+    });
+  }
+
   let isPaused = reducedMotion;
   let scrollCurrent = getScrollProgress();
   let pointerX = 0;
@@ -238,31 +246,40 @@ async function initHero3D() {
   let lastFrameTime = 0;
   let rafId = null;
 
-  function applyPose() {
-    const pose = sampleKeyframes(scrollCurrent);
-    root.position.set(pose.x, pose.y + Math.sin(idleTime * 0.8) * 0.08, pose.z);
-    root.scale.setScalar(pose.s);
-    root.rotation.set(
-      pose.rx + pointerY * 0.18,
-      pose.ry + idleTime * 0.18 + pointerX * 0.25,
-      pose.rz
-    );
+  function applyCameraAndWorld() {
+    if (hasEntered && entryProgress < 1) {
+      entryProgress = Math.min(1, entryProgress + 0.04);
+    }
+    const easedEntry = 1 - Math.pow(1 - entryProgress, 3);
+    const baseZ = lerp(11.5, 5.4, easedEntry);
+    const flightZ = baseZ - scrollCurrent * 48;
+    const flightX = Math.sin(scrollCurrent * Math.PI * 2) * 0.55 * easedEntry;
 
-    ringMesh.rotation.z = idleTime * 0.22;
-    crystalMesh.position.set(
-      Math.cos(idleTime * 0.7) * 2.15,
-      Math.sin(idleTime * 0.9) * 0.65,
-      Math.sin(idleTime * 0.7) * 2.15
+    camera.position.set(flightX, 0.1 + Math.sin(idleTime * 0.6) * 0.06, flightZ);
+    camera.lookAt(
+      flightX * 0.3 + pointerX * 1.1,
+      -pointerY * 0.65,
+      flightZ - 7.5
     );
-    crystalMesh.rotation.y = idleTime * 0.9;
+    camLight.position.set(camera.position.x, camera.position.y + 1, camera.position.z - 2);
 
-    sphereMesh.position.set(
-      Math.cos(idleTime * 0.55 + Math.PI) * 1.9,
-      Math.cos(idleTime * 0.75) * 0.8,
-      Math.sin(idleTime * 0.55 + Math.PI) * 1.9
-    );
+    portalOuter.rotation.z = idleTime * 0.15;
+    portalInner.rotation.z = -idleTime * 0.22;
+    heroCore.rotation.x = idleTime * 0.25;
+    heroCore.rotation.y = idleTime * 0.35;
 
-    particles.rotation.y = idleTime * 0.03 + scrollCurrent * 0.4;
+    st2.rotation.z = idleTime * 0.12;
+    st2.children.forEach((b, idx) => {
+      b.rotation.x = idleTime * 0.4 + idx;
+      b.rotation.y = idleTime * 0.3 + idx;
+    });
+
+    leftCrystal.rotation.y = idleTime * 0.5;
+    rightCrystal.rotation.y = -idleTime * 0.5;
+    dome.rotation.y = idleTime * 0.1;
+    horizonRing.rotation.z = idleTime * 0.2;
+
+    syncHud(scrollCurrent);
   }
 
   function resize() {
@@ -271,7 +288,8 @@ async function initHero3D() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    applyPose();
+    heroCore.position.x = width > 960 ? 1.85 : 0.75;
+    applyCameraAndWorld();
     renderer.render(scene, camera);
   }
 
@@ -290,14 +308,12 @@ async function initHero3D() {
       return;
     }
     rafId = requestAnimationFrame(tick);
-    if (now - lastFrameTime < 28) {
-      return;
-    }
+    if (now - lastFrameTime < 28) return;
     lastFrameTime = now;
-    const targetScroll = getScrollProgress();
-    scrollCurrent = lerp(scrollCurrent, targetScroll, 0.08);
+
+    scrollCurrent = lerp(scrollCurrent, getScrollProgress(), 0.08);
     idleTime += 0.016;
-    applyPose();
+    applyCameraAndWorld();
     renderer.render(scene, camera);
   }
 
@@ -330,7 +346,7 @@ async function initHero3D() {
   window.addEventListener('scroll', () => {
     if (isPaused) {
       scrollCurrent = getScrollProgress();
-      applyPose();
+      applyCameraAndWorld();
       renderer.render(scene, camera);
     }
   }, { passive: true });

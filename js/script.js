@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  initPortal();
   initTheme();
   initNav();
   initTabs();
@@ -6,6 +7,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   fetchData();
 });
+
+function initPortal() {
+  const portalEl = document.getElementById('entryPortal');
+  const enterBtn = document.getElementById('enterSpaceBtn');
+  const skipBtn = document.getElementById('skipPortalBtn');
+  if (!portalEl) return;
+
+  const dismiss = (instant) => {
+    document.body.classList.remove('portal-locked');
+    window.dispatchEvent(new CustomEvent('rizki:enter3d', { detail: { instant } }));
+    if (instant) {
+      portalEl.hidden = true;
+    } else {
+      portalEl.classList.add('is-dismissed');
+      portalEl.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        portalEl.hidden = true;
+      }, 520);
+    }
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    dismiss(true);
+    return;
+  }
+
+  if (enterBtn) enterBtn.addEventListener('click', () => dismiss(false));
+  if (skipBtn) skipBtn.addEventListener('click', () => dismiss(true));
+}
 
 let globalProjectsData = [];
 let ownerEmail = 'rizkiutama379@gmail.com';
