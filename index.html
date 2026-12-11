@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="./css/style.css">
@@ -62,9 +62,16 @@
 
   <main id="main-content">
     <section class="hero section" id="home">
-      <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-content">
+          <div class="hero-identity">
+            <img src="./img/pp4.jpg" alt="Foto profil Rizki Putra Utama Endriansyah" width="60" height="60" fetchpriority="high" class="hero-avatar" id="hero-img">
+            <div class="hero-identity-meta">
+              <strong>Malang, Jawa Timur</strong>
+              <span>PT Cendana Teknika Utama</span>
+            </div>
+          </div>
+
           <h1 class="hero-title" id="hero-nama">Rizki Putra Utama Endriansyah</h1>
           <p class="hero-role" id="hero-whatMe">Odoo ERP &amp; SIMRS Developer</p>
 
@@ -100,19 +107,20 @@
           <div class="social-row" id="sociallinks" aria-label="Tautan Media Sosial"></div>
         </div>
 
-        <figure class="hero-visual">
-          <div class="profile-frame">
-            <img src="./img/pp4.jpg" alt="Foto profil Rizki Putra Utama Endriansyah" width="360" height="400" fetchpriority="high" class="profile-img" id="hero-img">
-            <figcaption class="profile-caption">
-              <strong>Malang, Jawa Timur</strong>
-              <span>PT Cendana Teknika Utama</span>
-            </figcaption>
+        <div class="hero-visual">
+          <div class="hero-3d-stage">
+            <div class="hero-3d-viewport">
+              <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="hero-3d-bar">
+              <span class="hero-3d-caption">Geometri Interaktif 3D</span>
+              <button type="button" class="btn btn-secondary btn-sm hero-3d-toggle" id="toggle3dBtn" aria-pressed="false">
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                <span>Jeda 3D</span>
+              </button>
+            </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm hero-3d-toggle" id="toggle3dBtn" aria-pressed="false">
-            <i class="fa-solid fa-pause" aria-hidden="true"></i>
-            <span>Jeda 3D</span>
-          </button>
-        </figure>
+        </div>
       </div>
     </section>
 
