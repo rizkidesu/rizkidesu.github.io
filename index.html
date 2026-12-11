@@ -53,11 +53,11 @@
   </div>
 
   <nav class="depth-hud" id="depthHud" aria-label="Navigasi Stasiun 3D">
-    <a href="#home" class="depth-hud-link active"><span>01</span> Beranda</a>
-    <a href="#about" class="depth-hud-link"><span>02</span> Tentang</a>
-    <a href="#experience" class="depth-hud-link"><span>03</span> Pengalaman</a>
-    <a href="#portfolio" class="depth-hud-link"><span>04</span> Proyek</a>
-    <a href="#contact" class="depth-hud-link"><span>05</span> Kontak</a>
+    <a href="#home" class="depth-hud-link active" data-station="0"><span>01</span> Beranda</a>
+    <a href="#about" class="depth-hud-link" data-station="1"><span>02</span> Tentang</a>
+    <a href="#experience" class="depth-hud-link" data-station="2"><span>03</span> Pengalaman</a>
+    <a href="#portfolio" class="depth-hud-link" data-station="3"><span>04</span> Proyek</a>
+    <a href="#contact" class="depth-hud-link" data-station="4"><span>05</span> Kontak</a>
   </nav>
 
   <header class="navbar" id="navbar">
@@ -68,11 +68,11 @@
       </a>
 
       <nav class="nav-menu" id="navLinks" aria-label="Navigasi Utama">
-        <a href="#home" class="nav-link active">Beranda</a>
-        <a href="#about" class="nav-link">Tentang</a>
-        <a href="#experience" class="nav-link">Pengalaman</a>
-        <a href="#portfolio" class="nav-link">Proyek</a>
-        <a href="#contact" class="nav-link">Kontak</a>
+        <a href="#home" class="nav-link active" data-station="0">Beranda</a>
+        <a href="#about" class="nav-link" data-station="1">Tentang</a>
+        <a href="#experience" class="nav-link" data-station="2">Pengalaman</a>
+        <a href="#portfolio" class="nav-link" data-station="3">Proyek</a>
+        <a href="#contact" class="nav-link" data-station="4">Kontak</a>
       </nav>
 
       <div class="nav-actions">
@@ -92,7 +92,7 @@
   </header>
 
   <main id="main-content">
-    <section class="hero section" id="home">
+    <section class="hero section is-active" id="home" data-station="0">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-identity">
@@ -142,7 +142,7 @@
       </div>
     </section>
 
-    <section class="section section-rule" id="about">
+    <section class="section section-rule" id="about" data-station="1">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Tentang Saya &amp; Keahlian</h2>
@@ -166,7 +166,7 @@
       </div>
     </section>
 
-    <section class="section section-rule" id="experience">
+    <section class="section section-rule" id="experience" data-station="2">
       <div class="container">
         <div class="section-header section-header-row">
           <div>
@@ -198,7 +198,7 @@
       </div>
     </section>
 
-    <section class="section section-rule" id="portfolio">
+    <section class="section section-rule" id="portfolio" data-station="3">
       <div class="container">
         <div class="section-header section-header-row">
           <div>
@@ -220,7 +220,7 @@
       </div>
     </section>
 
-    <section class="section section-rule" id="contact">
+    <section class="section section-rule" id="contact" data-station="4">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Hubungi Saya</h2>
@@ -316,10 +316,16 @@
     </div>
   </footer>
 
-  <button type="button" class="btn btn-secondary btn-sm scene-3d-toggle" id="toggle3dBtn" aria-pressed="false">
-    <i class="fa-solid fa-pause" aria-hidden="true"></i>
-    <span>Jeda 3D</span>
-  </button>
+  <div class="scene-controls">
+    <button type="button" class="btn btn-secondary btn-sm" id="toggleUiBtn" aria-pressed="false">
+      <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+      <span>Lihat 3D</span>
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm" id="toggle3dBtn" aria-pressed="false">
+      <i class="fa-solid fa-pause" aria-hidden="true"></i>
+      <span>Jeda 3D</span>
+    </button>
+  </div>
 
   <script src="./js/script.js"></script>
   <script type="module" src="./js/hero3d.js"></script>

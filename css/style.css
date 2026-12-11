@@ -174,12 +174,39 @@ main,
   z-index: 1;
 }
 
-.scene-3d-toggle {
+main,
+.footer {
+  transition: opacity 0.25s ease;
+}
+
+main > section.section {
+  display: none;
+}
+
+main > section.section.is-active {
+  display: block;
+}
+
+body.ui-hidden main,
+body.ui-hidden .footer {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.scene-controls {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 90;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scene-controls .btn {
   background-color: var(--bg-surface-glass);
+  min-height: 44px;
 }
 
 a {

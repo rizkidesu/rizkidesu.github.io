@@ -225,21 +225,9 @@ async function initHero3D() {
     renderer.render(scene, camera);
   }
 
-  function getScrollProgress() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return Math.max(0, Math.min(1, window.scrollY / maxScroll));
-  }
-
-  function syncHud(progress) {
-    if (hudLinks.length === 0) return;
-    const activeIdx = Math.min(4, Math.max(0, Math.round(progress * 4)));
-    hudLinks.forEach((link, idx) => {
-      link.classList.toggle('active', idx === activeIdx);
-    });
-  }
-
   let isPaused = reducedMotion;
-  let scrollCurrent = getScrollProgress();
+  let targetStationProgress = 0;
+  let flightProgress = 0;
   let pointerX = 0;
   let pointerY = 0;
   let idleTime = 0;
@@ -252,8 +240,8 @@ async function initHero3D() {
     }
     const easedEntry = 1 - Math.pow(1 - entryProgress, 3);
     const baseZ = lerp(11.5, 5.4, easedEntry);
-    const flightZ = baseZ - scrollCurrent * 48;
-    const flightX = Math.sin(scrollCurrent * Math.PI * 2) * 0.55 * easedEntry;
+    const flightZ = baseZ - flightProgress * 48;
+    const flightX = Math.sin(flightProgress * Math.PI * 2) * 0.55 * easedEntry;
 
     camera.position.set(flightX, 0.1 + Math.sin(idleTime * 0.6) * 0.06, flightZ);
     camera.lookAt(
@@ -278,8 +266,21 @@ async function initHero3D() {
     rightCrystal.rotation.y = -idleTime * 0.5;
     dome.rotation.y = idleTime * 0.1;
     horizonRing.rotation.z = idleTime * 0.2;
+  }
 
-    syncHud(scrollCurrent);
+  function tick(now) {
+    if (isPaused || document.hidden) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+    if (now - lastFrameTime < 28) return;
+    lastFrameTime = now;
+
+    flightProgress = lerp(flightProgress, targetStationProgress, 0.055);
+    idleTime += 0.016;
+    applyCameraAndWorld();
+    renderer.render(scene, camera);
   }
 
   function resize() {
@@ -302,26 +303,21 @@ async function initHero3D() {
     if (label) label.textContent = isPaused ? 'Putar 3D' : 'Jeda 3D';
   }
 
-  function tick(now) {
-    if (isPaused || document.hidden) {
-      rafId = null;
-      return;
-    }
-    rafId = requestAnimationFrame(tick);
-    if (now - lastFrameTime < 28) return;
-    lastFrameTime = now;
-
-    scrollCurrent = lerp(scrollCurrent, getScrollProgress(), 0.08);
-    idleTime += 0.016;
-    applyCameraAndWorld();
-    renderer.render(scene, camera);
-  }
-
   function startLoop() {
     if (!isPaused && !document.hidden && rafId === null) {
       rafId = requestAnimationFrame(tick);
     }
   }
+
+  window.addEventListener('rizki:station', (e) => {
+    const idx = e.detail && typeof e.detail.index === 'number' ? e.detail.index : 0;
+    targetStationProgress = Math.max(0, Math.min(1, idx / 4));
+    if (isPaused) {
+      flightProgress = targetStationProgress;
+      applyCameraAndWorld();
+      renderer.render(scene, camera);
+    }
+  });
 
   if (toggleBtn) {
     syncToggleBtn();
@@ -342,14 +338,6 @@ async function initHero3D() {
     pointerX = (e.clientX / window.innerWidth) * 2 - 1;
     pointerY = (e.clientY / window.innerHeight) * 2 - 1;
   });
-
-  window.addEventListener('scroll', () => {
-    if (isPaused) {
-      scrollCurrent = getScrollProgress();
-      applyCameraAndWorld();
-      renderer.render(scene, camera);
-    }
-  }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) startLoop();

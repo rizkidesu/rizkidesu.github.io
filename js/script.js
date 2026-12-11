@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortal();
   initTheme();
   initNav();
+  initStations();
   initTabs();
   initModalEvents();
   initContactForm();
@@ -511,6 +512,54 @@ function initTabs() {
   });
 }
 
+function initStations() {
+  const stationOrder = ['home', 'about', 'experience', 'portfolio', 'contact'];
+  const sections = Array.from(document.querySelectorAll('main > section.section'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const hudLinks = Array.from(document.querySelectorAll('.depth-hud-link'));
+  const toggleUiBtn = document.getElementById('toggleUiBtn');
+
+  const syncUiToggleBtn = (hidden) => {
+    if (!toggleUiBtn) return;
+    toggleUiBtn.setAttribute('aria-pressed', String(hidden));
+    const icon = toggleUiBtn.querySelector('i');
+    const label = toggleUiBtn.querySelector('span');
+    if (icon) icon.className = hidden ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+    if (label) label.textContent = hidden ? 'Tampilkan CV' : 'Lihat 3D';
+  };
+
+  const activateStation = (sectionId) => {
+    const idx = stationOrder.indexOf(sectionId);
+    if (idx === -1) return;
+
+    sections.forEach(sec => sec.classList.toggle('is-active', sec.id === sectionId));
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`));
+    hudLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`));
+
+    document.body.classList.remove('ui-hidden');
+    syncUiToggleBtn(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.dispatchEvent(new CustomEvent('rizki:station', { detail: { index: idx, id: sectionId } }));
+  };
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const targetId = link.getAttribute('href').slice(1);
+    if (stationOrder.includes(targetId)) {
+      e.preventDefault();
+      activateStation(targetId);
+    }
+  });
+
+  if (toggleUiBtn) {
+    toggleUiBtn.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('ui-hidden');
+      syncUiToggleBtn(hidden);
+    });
+  }
+}
+
 function initNav() {
   const navToggler = document.getElementById('navToggler');
   const navLinks = document.getElementById('navLinks');
@@ -539,22 +588,6 @@ function initNav() {
       });
     });
   }
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    document.querySelectorAll('section').forEach(section => {
-      if (window.scrollY >= section.offsetTop - 150) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    links.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  });
 }
 
 function initContactForm() {
